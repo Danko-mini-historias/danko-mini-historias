@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danko Mini Historias · DKM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070a1f;
+      --bg-card: rgba(19, 25, 62, 0.88);
+      --border-glow: rgba(124, 145, 255, 0.35);
+      --gold: #ffcf5c;
+      --gold-deep: #f59e0b;
+      --btn-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      --text-main: #ffffff;
+      --text-soft: #c7d2fe;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 198, 70, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 40%, rgba(124, 58, 237, 0.38), transparent 50%),
+        linear-gradient(180deg, #0b1033 0%, #070a1f 55%, #050714 100%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(16, 22, 58, 0.96), rgba(8, 11, 32, 0.98));
+      border: 1.8px solid rgba(139, 92, 246, 0.5);
+      border-radius: 28px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7), 0 0 30px rgba(99, 102, 241, 0.28);
+      overflow: hidden;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra superior */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .brand-mini .badge {
+      background: linear-gradient(135deg, #ffd700, #ff9900);
+      color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 6px;
+    }
+
+    /* Logo DKM con Alas y Libro */
+    .dkm-logo-container {
+      text-align: center;
+      padding: 10px 0 14px;
+      position: relative;
+    }
+
+    .wings-badge {
+      position: relative;
+      width: 150px;
+      height: 90px;
+      margin: 0 auto 6px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .wings-svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.6));
+    }
+
+    .dkm-core {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .dkm-crown {
+      font-size: 15px;
+      line-height: 1;
+      margin-bottom: -2px;
+      filter: drop-shadow(0 0 4px #ffcf5c);
+    }
+
+    .dkm-text {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(180deg, #ffffff 30%, #a5b4fc 60%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    }
+
+    .book-spark {
+      font-size: 22px;
+      margin-top: -4px;
+      filter: drop-shadow(0 0 6px #ffcf5c);
+    }
+
+    .title-main {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fffcf0 10%, #ffdf7a 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.3));
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      text-align: center;
+      margin: 12px 0 6px;
+    }
+
+    /* Botón principal */
+    .cta-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border: none;
+      border-radius: 16px;
+      background: var(--btn-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+      transition: transform 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Menú de accesos */
+    .menu-grid {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s;
+    }
+
+    .menu-item:active { background: rgba(139, 92, 246, 0.2); }
+
+    .menu-item .ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(99, 102, 241, 0.25);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      font-size: 16px;
+    }
+
+    /* Paneles deslizantes */
+    .panel {
+      display: none;
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .panel.active { display: block; }
+
+    .panel label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .panel input, .panel textarea, .panel select {
+      width: 100%;
+      background: rgba(7, 10, 31, 0.85);
+      border: 1px solid rgba(148, 163, 255, 0.3);
+      border-radius: 12px;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .status-box {
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Lista de historias */
+    .story-cards {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .story-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 12px;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      border: 1px solid rgba(255, 207, 92, 0.3);
+      background: linear-gradient(135deg, rgba(26, 36, 89, 0.95), rgba(76, 29, 149, 0.9));
+    }
+
+    .story-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; color: #fff; }
+    .story-card p {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .play-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+
+    /* Checklist inferior */
+    .features {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .footer-quote {
+      text-align: center;
+      margin-top: 12px;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar -->
+    <div class="topbar">
+      <button class="icon-btn" onclick="mostrarVista('inicio')">☰</button>
+      <div class="brand-mini"><span>DKM</span> <span class="badge">MINI HISTORIAS</span></div>
+      <button class="icon-btn" onclick="mostrarVista('historias')">📁</button>
+    </div>
+
+    <!-- Encabezado con tu marca DKM, alas y libro -->
+    <div class="dkm-logo-container">
+      <div class="wings-badge">
+        <svg class="wings-svg" viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Alas izquierda -->
+          <path d="M100,50 C75,30 40,20 10,40 C5,42 15,55 35,60 C55,65 75,68 90,62" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <path d="M98,55 C70,40 35,32 12,52 C8,54 22,65 42,68 C62,71 82,72 95,64" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <path d="M95,60 C65,50 32,45 15,65 C25,72 48,74 68,74 C82,74 92,67 95,64" fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+          <!-- Alas derecha -->
+          <path d="M100,50 C125,30 160,20 190,40 C195,42 185,55 165,60 C145,65 125,68 110,62" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+          <path d="M102,55 C130,40 165,32 188,52 C192,54 178,65 158,68 C138,71 118,72 105,64" fill="none" stroke="#7c3aed" stroke-width="2"/>
+          <path d="M105,60 C135,50 168,45 185,65 C175,72 152,74 132,74 C118,74 108,67 105,64" fill="none" stroke="#a5b4fc" stroke-width="1.5"/>
+          <!-- Corona central -->
+          <path d="M90,32 L94,22 L100,28 L106,22 L110,32 Z" fill="#ffd700" stroke="#fff" stroke-width="1"/>
+          <circle cx="100" cy="18" r="2" fill="#fff"/>
+        </svg>
+        <div class="dkm-core">
+          <div class="dkm-crown">👑</div>
+          <div class="dkm-text">DKM</div>
+          <div class="book-spark">📖</div>
+        </div>
+      </div>
+      <div class="title-main">Mini Historias</div>
+      <p class="tagline">Historias cortas, grandes emociones</p>
+    </div>
+
+    <!-- Vista Inicio -->
+    <div id="vista-inicio">
+      <div style="text-align: center; margin-bottom: 10px;">
+        <p style="font-size: 13.5px; color: var(--text-soft);">Crea tus Mini Historias con IA</p>
+        <button class="cta-btn" onclick="mostrarVista('generar')">▶ Comenzar</button>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-item" onclick="mostrarVista('generar')">
+          <span class="ico">✨</span> Generar Historia
+        </button>
+        <button class="menu-item" onclick="mostrarVista('generar')">
+          <span class="ico">🎬</span> Crear Video Vertical (90s)
+        </button>
+        <button class="menu-item" onclick="mostrarVista('historias')">
+          <span class="ico">📁</span> Mis Historias
+        </button>
+        <button class="menu-item" onclick="mostrarVista('perfil')">
+          <span class="ico">👑</span> Panel Creador DKM
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Generar -->
+    <div id="panel-generar" class="panel">
+      <div class="section-title">✨ NUEVA MINI HISTORIA</div>
+      <label>Título de la miniserie</label>
+      <input id="tituloInput" type="text" placeholder="Ej: La puerta que no estaba en el plano" />
+
+      <label>Tema o idea de la historia</label>
+      <textarea id="temaInput" rows="3" placeholder="Escribe tu idea (ej: Una moneda de bronce en el puerto...)"></textarea>
+
+      <label>Idioma</label>
+      <select id="idiomaInput">
+        <option value="es">Español</option>
+        <option value="en">Inglés (English)</option>
+      </select>
+
+      <button id="btnEnviar" class="cta-btn" onclick="crearMiniHistoria()">🎬 Generar Historia y Video</button>
+      <div id="statusBox" class="status-box"></div>
+    </div>
+
+    <!-- Panel Mis Historias -->
+    <div id="panel-historias" class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>📁 Mis Historias (DKM)</strong>
+        <button class="icon-btn" style="width:auto;padding:0 8px;font-size:11px;" onclick="cargarHistorias()">↻ Actualizar</button>
+      </div>
+      <div id="listaHistorias" class="story-cards">
+        <div class="story-card">
+          <div class="play-badge">▶</div>
+          <h4>La puerta que no estaba en el plano</h4>
+          <p>Cuando Mateo compró la casa antigua en las afueras del pueblo...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Perfil -->
+    <div id="panel-perfil" class="panel">
+      <div class="section-title">👑 PANEL CREADOR DKM</div>
+      <p style="font-size:12px;color:var(--text-soft);line-height:1.4;text-align:center;">
+        Creador VIP: <strong>Danko</strong><br>
+        Formato: Vertical 1080×1920<br>
+        Duración: 90 segundos (6 escenas × 15s)<br>
+        Integración: Webhooks + Supabase + JSON2Video
+      </p>
+    </div>
+
+    <!-- Checklist inferior -->
+    <div class="features">
+      <div>☑️ Genera con IA</div>
+      <div>☑️ Video en 120s</div>
+      <div>☑️ Guarda en Supabase</div>
+      <div>☑️ Sello DKM</div>
+    </div>
+
+    <div class="footer-quote">Deja volar tu imaginación</div>
+  </div>
+
+  <script>
+    // Configura tus credenciales reales aquí
+    const MAKE_WEBHOOK_URL = "https://hook.us2.make.com/j9wqeqba35vjro3gyjk8g194l86e32ku";
+    const SUPABASE_URL = "https://bwaipieufuebqmdebsfy.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_5Rk8_PflofvyQhWKkKKIhA_RtY16Pvr";
+    const USUARIO_ID = "841ad3b9-3330-4807-92b6-0383686517e7";
+
+    function mostrarVista(vista) {
+      document.getElementById("panel-generar").classList.remove("active");
+      document.getElementById("panel-historias").classList.remove("active");
+      document.getElementById("panel-perfil").classList.remove("active");
+
+      if (vista === "generar") document.getElementById("panel-generar").classList.add("active");
+      if (vista === "historias") {
+        document.getElementById("panel-historias").classList.add("active");
+        cargarHistorias();
+      }
+      if (vista === "perfil") document.getElementById("panel-perfil").classList.add("active");
+    }
+
+    async function crearMiniHistoria() {
+      const titulo = document.getElementById("tituloInput").value.trim() || "Mi mini historia";
+      const tema = document.getElementById("temaInput").value.trim();
+      const idioma = document.getElementById("idiomaInput").value;
+      const btn = document.getElementById("btnEnviar");
+      const status = document.getElementById("statusBox");
+
+      if (!tema) {
+        status.textContent = "⚠️ Escribe primero una idea o tema para la historia.";
+        return;
+      }
+
+      btn.disabled = true;
+      status.textContent = "⏳ Enviando a IA, Supabase y JSON2Video...";
+
+      try {
+        const res = await fetch(MAKE_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            usuario_id: USUARIO_ID,
+            titulo: titulo,
+            tema: tema,
+            idioma: idioma
+          })
+        });
+
+        if (!res.ok) throw new Error("Error al conectar con Make");
+        status.textContent = "✅ ¡Enviado! Tu historia se guardó y el video se está procesando.";
+        document.getElementById("temaInput").value = "";
+      } catch (err) {
+        status.textContent = "❌ Revisa tu URL del Webhook de Make en el código.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function cargarHistorias() {
+  if (SUPABASE_URL.startsWith("PEGA_AQUI")) return;
+  const contenedor = document.getElementById("listaHistorias");
+  contenedor.innerHTML = "<p style='font-size:12px;color:#c7d2fe;'>Cargando historias...</p>";
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/miniseries?select=id,titulo,guion,video_url,creado_en&order=creado_en.desc&limit=10`, {
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+      }
+    });
+    const datos = await res.json();
+
+    if (!Array.isArray(datos) || datos.length === 0) {
+      contenedor.innerHTML = "<p style='font-size:12px;color:#c7d2fe;'>Aún no tienes historias guardadas.</p>";
+      return;
+    }
+
+    contenedor.innerHTML = "";
+
+    datos.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "story-card";
+      card.style.cursor = "pointer";
+
+      const tituloLimpio = (item.titulo || "Sin título").replace(/[#*]/g, "");
+      const guionLimpio = (item.guion || "Historia generada con IA").replace(/[#*]/g, "");
+      const tieneVideo = Boolean(item.video_url && item.video_url.trim() !== "");
+
+      card.innerHTML = `
+        <div class="play-badge">${tieneVideo ? "▶" : "⏳"}</div>
+        <h4>${tituloLimpio}</h4>
+        <p>${guionLimpio}</p>
+      `;
+
+      card.addEventListener("click", () => {
+        if (tieneVideo) {
+          window.open(item.video_url.trim(), "_blank");
+        } else {
+          alert("Este episodio aún no tiene video listo.");
+        }
+      });
+
+      contenedor.appendChild(card);
+    });
+  } catch (e) {
+    contenedor.innerHTML = "<p style='font-size:12px;color:#fca5a5;'>No se pudieron cargar las historias.</p>";
+  }
+}
+
+  </script>
+</body>
+</html>
