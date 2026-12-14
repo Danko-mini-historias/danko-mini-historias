@@ -266,18 +266,22 @@
 
     let fotosSeleccionadas = [];
 
-    document.getElementById("fotosInput").addEventListener("change", (e) => {
-      fotosSeleccionadas = Array.from(e.target.files || []);
-      const preview = document.getElementById("fotosPreview");
-      preview.innerHTML = "";
-      fotosSeleccionadas.forEach((file) => {
-        const img = document.createElement("img");
-        img.src = URL.createObjectURL(file);
-        preview.appendChild(img);
+    const fotosInputEl = document.getElementById("fotosInput");
+    if (fotosInputEl) {
+      fotosInputEl.addEventListener("change", (e) => {
+        fotosSeleccionadas = Array.from(e.target.files || []);
+        const preview = document.getElementById("fotosPreview");
+        if (!preview) return;
+        preview.innerHTML = "";
+        fotosSeleccionadas.forEach((file) => {
+          const img = document.createElement("img");
+          img.src = URL.createObjectURL(file);
+          preview.appendChild(img);
+        });
       });
-    });
+    }
 
-    async function subirFotosASupabase() { 
+    async function subirFotosASupabase() {
       if (!fotosSeleccionadas.length) return [];
       const urls = [];
 
@@ -285,11 +289,11 @@
         const nombreLimpio = archivo.name.replace(/[^a-zA-Z0-9.-]/g, "");
         const ruta = `${Date.now()}_${nombreLimpio}`;
 
-        const res = await fetch(${SUPABASE_URL}/storage/v1/object/${BUCKET_FOTOS}/${ruta}, {
+        const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET_FOTOS}/${ruta}`, {
           method: "POST",
           headers: {
             "apikey": SUPABASE_ANON_KEY,
-            "Authorization": Bearer ${SUPABASE_ANON_KEY},
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
             "Content-Type": archivo.type || "image/jpeg",
             "x-upsert": "true"
           },
@@ -297,41 +301,47 @@
         });
 
         if (res.ok) {
-          urls.push(${SUPABASE_URL}/storage/v1/object/public/${BUCKET_FOTOS}/${ruta});
+          urls.push(`${SUPABASE_URL}/storage/v1/object/public/${BUCKET_FOTOS}/${ruta}`);
         }
       }
       return urls;
     }
 
     async function enviarHistoria() {
-      const titulo = document.getElementById("tituloInput").value.trim() || "Mini Historia DKM";
-      const tema = document.getElementById("temaInput").value.trim();
-      const estilo_visual = document.getElementById("estiloSelect").value;
-      const idioma = document.getElementById("idiomaSelect").value;
+      const tituloEl = document.getElementById("tituloInput");
+      const temaEl = document.getElementById("temaInput");
+      const estiloEl = document.getElementById("estiloSelect");
+      const idiomaEl = document.getElementById("idiomaSelect");
       const estadoEl = document.getElementById("estadoEnvio");
       const btn = document.getElementById("btnEnviar");
 
+      const titulo = (tituloEl && tituloEl.value.trim()) || "Mini Historia DKM";
+      const tema = temaEl ? temaEl.value.trim() : "";
+      const estilo_visual = estiloEl ? estiloEl.value : "1. Animación 3D expresiva";
+      const idioma = idiomaEl ? idiomaEl.value : "Español";
+
       if (!tema) {
-        estadoEl.textContent = "Escribe primero de qué trata la historia.";
+        if (estadoEl) estadoEl.textContent = "Escribe primero de qué trata la historia.";
         return;
       }
 
-      btn.disabled = true;
-      estadoEl.textContent = "Subiendo fotos y enviando a Make...";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Enviando historia...";
+      }
+      if (estadoEl) {
+        estadoEl.textContent = "Subiendo fotos y enviando a Make...";
+      }
 
       try {
-        const fotos_urls = await subirFotosASupabase();
+        const fotosUrls = await subirFotosASupabase();
 
         const payload = {
           titulo,
           tema,
           estilo_visual,
           idioma,
-          duracion_total: 90,
-          escenas: 6,
-          duracion_escena: 15,
-          episodio_gratuito: 1,
-          fotos_urls
+          fotos: fotosUrls
         };
 
         const res = await fetch(WEBHOOK_URL, {
@@ -341,90 +351,86 @@
         });
 
         if (!res.ok) {
-          throw new Error("No respondió el webhook de Make.");
+          throw new Error(`Error HTTP ${res.status}`);
         }
 
-        estadoEl.textContent = "Historia enviada. Espera unos segundos y pulsa ↻ Actualizar en Mis Historias (DKM).";
-        document.getElementById("temaInput").value = "";
-        document.getElementById("fotosInput").value = "";
-        document.getElementById("fotosPreview").innerHTML = "";
+        if (estadoEl) {
+          estadoEl.textContent = "¡Historia enviada! Generando guion, registro y video...";
+        }
+        if (tituloEl) tituloEl.value = "";
+        if (temaEl) temaEl.value = "";
         fotosSeleccionadas = [];
+        if (fotosInputEl) fotosInputEl.value = "";
+        const preview = document.getElementById("fotosPreview");
+        if (preview) preview.innerHTML = "";
       } catch (err) {
-        estadoEl.textContent = "Error al enviar: " + err.message;
+        if (estadoEl) {
+          estadoEl.textContent = `No se pudo enviar la historia: ${err.message}`;
+        }
       } finally {
-        btn.disabled = false;
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Generar Historia y Video (90s)";
+        }
       }
     }
 
     async function cargarHistorias() {
-      const contenedor = document.getElementById("listaHistorias");
-      contenedor.innerHTML = "Cargando historias desde miniseries...";
+      const listaEl = document.getElementById("listaHistorias");
+      if (listaEl) {
+        listaEl.innerHTML = "<p>Cargando historias...</p>";
+      }
 
       try {
-        const url = ${SUPABASE_URL}/rest/v1/miniseries?select=id,titulo,tema,estilo_visual,guion,url_video,creado_en&order=creado_en.desc&limit=15;
+        const url = `${SUPABASE_URL}/rest/v1/miniseries?order=created_at.desc`;
         const res = await fetch(url, {
           headers: {
             "apikey": SUPABASE_ANON_KEY,
-            "Authorization": Bearer ${SUPABASE_ANON_KEY}
+            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
           }
         });
 
         if (!res.ok) {
-          throw new Error("No se pudo leer la tabla miniseries.");
+          throw new Error(`Error HTTP ${res.status}`);
         }
 
-        const filas = await res.json();
-        if (!Array.isArray(filas) || filas.length === 0) {
-          contenedor.innerHTML = "Aún no tienes historias guardadas.";
+        const datos = await res.json();
+        if (!listaEl) return;
+
+        if (!Array.isArray(datos) || datos.length === 0) {
+          listaEl.innerHTML = "<p>Aún no tienes historias guardadas.</p>";
           return;
         }
 
-        contenedor.innerHTML = "";
-        filas.forEach((item) => {
+        listaEl.innerHTML = "";
+        datos.forEach((item) => {
           const div = document.createElement("div");
-          div.className = "historia-item";
+          div.className = "historia-card";
 
-          const tituloTexto = item.titulo || item.tema || "Mini Historia DKM";
-          const estiloTexto = item.estilo_visual || "Estilo IA";
-          const guionTexto = item.guion || "Guion en preparación...";
+          const tituloTexto = item.titulo || "Sin título";
+          const estiloTexto = item.estilo_visual || item.estilo || "";
+          const guionTexto = item.guion || item.tema || "";
+          const videoUrl = item.video_url || "";
 
-          const botonVideo = item.url_video
-            ? <button class="btn btn-play" onclick="abrirVideo('${item.url_video.replace(/'/g, "\\'")}', '${tituloTexto.replace(/'/g, "\\'")}')">▶️ Play Episodio 1 (Gratis)</button>
-            : <span style="font-size:12px; color:#9bb8eb; display:inline-block; margin-top:10px;">Video aún sin enlace (url_video vacío)</span>;
+          const botonVideo = videoUrl
+            ? `<a class="btn btn-play" href="${videoUrl}" target="_blank" rel="noopener">Ver video</a>`
+            : `<button class="btn btn-lock" type="button" disabled>Procesando video...</button>`;
 
-          const botonCap2 = <button class="btn btn-lock" onclick="avisarPago()">🔒 Capítulos 2+ (Próximamente)</button>;
+          const botonCap2 = `<button class="btn btn-lock" type="button" disabled>Capítulo 2</button>`;
 
           div.innerHTML = `
-            <div class="historia-titulo">${tituloTexto}</div>
-            <div class="historia-meta">Estilo: ${estiloTexto}</div>
-            <div class="historia-guion">${guionTexto}</div>
-            <div>${botonVideo} ${botonCap2}</div>
+            <h3>${tituloTexto}</h3>
+            <p><strong>Estilo:</strong> ${estiloTexto}</p>
+            <p>${guionTexto}</p>
+            <div class="acciones">${botonVideo} ${botonCap2}</div>
           `;
-          contenedor.appendChild(div);
+          listaEl.appendChild(div);
         });
       } catch (err) {
-        contenedor.innerHTML = "Error al cargar: " + err.message;
+        if (listaEl) {
+          listaEl.innerHTML = `<p>Error al cargar historias: ${err.message}</p>`;
+        }
       }
-    }
-
-    function abrirVideo(urlVideo, titulo) {
-      document.getElementById("tituloModal").textContent = titulo;
-      const video = document.getElementById("reproductorVideo");
-      video.src = urlVideo;
-      document.getElementById("modalVideo").classList.add("activo");
-      video.play().catch(() => {});
-    }
-
-    function cerrarModal(event) {
-      if (event && event.target !== document.getElementById("modalVideo")) return;
-      const video = document.getElementById("reproductorVideo");
-      video.pause();
-      video.src = "";
-      document.getElementById("modalVideo").classList.remove("activo");
-    }
-
-    function avisarPago() {
-      alert("El Episodio 1 es gratuito. La opción de pago para desbloquear los capítulos siguientes aún no está activada.");
     }
 
     cargarHistorias();
