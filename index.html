@@ -375,63 +375,69 @@
       }
     }
 
-    async function cargarHistorias() {
-      const listaEl = document.getElementById("listaHistorias");
-      if (listaEl) {
-        listaEl.innerHTML = "<p>Cargando historias...</p>";
+async function cargarHistorias() {
+  const listaEl = document.getElementById("listaHistorias");
+  if (listaEl) {
+    listaEl.innerHTML = "<p>Cargando historias...</p>";
+  }
+
+  try {
+    const url = `${SUPABASE_URL}/rest/v1/miniseries?select=*&order=created_at.desc`;
+    const res = await fetch(url, {
+      method: "GET",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Accept": "application/json"
       }
+    });
 
-      try {
-        const url = `${SUPABASE_URL}/rest/v1/miniseries?order=created_at.desc`;
-        const res = await fetch(url, {
-          headers: {
-            "apikey": SUPABASE_ANON_KEY,
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`
-          }
-        });
-
-        if (!res.ok) {
-          throw new Error(`Error HTTP ${res.status}`);
-        }
-
-        const datos = await res.json();
-        if (!listaEl) return;
-
-        if (!Array.isArray(datos) || datos.length === 0) {
-          listaEl.innerHTML = "<p>Aún no tienes historias guardadas.</p>";
-          return;
-        }
-
-        listaEl.innerHTML = "";
-        datos.forEach((item) => {
-          const div = document.createElement("div");
-          div.className = "historia-card";
-
-          const tituloTexto = item.titulo || "Sin título";
-          const estiloTexto = item.estilo_visual || item.estilo || "";
-          const guionTexto = item.guion || item.tema || "";
-          const videoUrl = item.video_url || "";
-
-          const botonVideo = videoUrl
-            ? `<a class="btn btn-play" href="${videoUrl}" target="_blank" rel="noopener">Ver video</a>`
-            : `<button class="btn btn-lock" type="button" disabled>Procesando video...</button>`;
-
-          const botonCap2 = `<button class="btn btn-lock" type="button" disabled>Capítulo 2</button>`;
-
-          div.innerHTML = `
-            <h3>${tituloTexto}</h3>
-            <p><strong>Estilo:</strong> ${estiloTexto}</p>
-            <p>${guionTexto}</p>
-            <div class="acciones">${botonVideo} ${botonCap2}</div>
-          `;
-          listaEl.appendChild(div);
-        });
-      } catch (err) {
-        if (listaEl) {
-          listaEl.innerHTML = `<p>Error al cargar historias: ${err.message}</p>`;
-        }
-      }
+    if (!res.ok) {
+      const detalle = await res.text();
+      throw new Error(`Error HTTP ${res.status}: ${detalle}`);
     }
+
+    const datos = await res.json();
+    if (!listaEl) return;
+
+    if (!Array.isArray(datos) || datos.length === 0) {
+      listaEl.innerHTML = "<p>Aún no tienes historias guardadas.</p>";
+      return;
+    }
+
+    listaEl.innerHTML = "";
+    datos.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "historia-card";
+
+      const tituloTexto = item.titulo || "Sin título";
+      const estiloTexto = item.estilo_visual || item.estilo || "Animación";
+      const guionTexto = item.guion || item.tema || "";
+      const videoUrl = item.url_video || item.video_url || "";
+
+      const botonVideo = videoUrl
+        ? `<a class="btn btn-play" href="${videoUrl}" target="_blank" rel="noopener noreferrer">Ver video</a>`
+        : `<button class="btn btn-lock" type="button" disabled>Procesando video...</button>`;
+
+      const botonCap2 = `<button class="btn btn-lock" type="button" disabled>Capítulo 2 bloqueado</button>`;
+
+      div.innerHTML = `
+        <h3>${tituloTexto}</h3>
+        <p><strong>Estilo:</strong> ${estiloTexto}</p>
+        <p>${guionTexto}</p>
+        <div class="acciones">${botonVideo} ${botonCap2}</div>
+      `;
+
+      listaEl.appendChild(div);
+    });
+  } catch (err) {
+    if (listaEl) {
+      listaEl.innerHTML = `<p>Error al cargar historias: ${err.message}</p>`;
+    }
+  }
+} 
+     
+   
 
     cargarHistorias();
   </script>
