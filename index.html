@@ -679,6 +679,66 @@
   }
 </style>
   <script>
+    <div class="app">
+  <div class="header">
+    <h1>DANKO MINI HISTORIAS</h1>
+    <p>Formato vertical 1080×1920 • 90s</p>
+    <div class="badge-vip">Creador VIP</div>
+  </div>
+
+  <div class="card">
+    <label for="tituloInput">Título de la historia</label>
+    <input id="tituloInput" type="text" placeholder="Ej: El faro de la bruma" />
+
+    <label for="temaInput">¿De qué trata la mini historia?</label>
+    <textarea id="temaInput" rows="4" placeholder="Describe los personajes, la trama y el desenlace..."></textarea>
+
+    <label for="estiloSelect">Estilo visual</label>
+    <select id="estiloSelect">
+      <option value="1. Animación 3D expresiva">1. Animación 3D expresiva</option>
+      <option value="2. Anime cinematográfico">2. Anime cinematográfico</option>
+      <option value="3. Realismo cinematográfico">3. Realismo cinematográfico</option>
+      <option value="4. Ilustración de cuento mágico">4. Ilustración de cuento mágico</option>
+    </select>
+
+    <label for="idiomaSelect">Idioma y subtítulos</label>
+    <select id="idiomaSelect">
+      <option value="Español">Español</option>
+      <option value="English">English</option>
+      <option value="Español con subtítulos en inglés">Español con subtítulos en inglés</option>
+    </select>
+
+    <label for="fotosInput">Fotos de personajes (opcional)</label>
+    <input id="fotosInput" type="file" accept="image/*" multiple />
+    <div id="fotosPreview"></div>
+
+    <button id="btnEnviar" type="button" onclick="enviarHistoria()">Generar Historia y Video (90s)</button>
+    <div id="estadoEnvio"></div>
+  </div>
+
+  <div class="card">
+    <div class="fila-header">
+      <h2>Mis Historias (DKM)</h2>
+      <button type="button" onclick="cargarHistorias()">Actualizar</button>
+    </div>
+    <div id="listaHistorias">Cargando historias...</div>
+  </div>
+
+  <div id="modalVideo" class="modal" onclick="if(event.target===this) cerrarModalVideo()">
+    <div class="modal-box">
+      <video id="reproductorVideo" controls playsinline></video>
+      <button type="button" onclick="cerrarModalVideo()">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="modalCap2" class="modal" onclick="if(event.target===this) cerrarModalCap2()">
+    <div class="modal-box">
+      <h3>Capítulo 2</h3>
+      <p>Desbloquea la continuación de tu mini historia.</p>
+      <button type="button" onclick="cerrarModalCap2()">Entendido</button>
+    </div>
+  </div>
+</div>
     async function subirFotosASupabase() {
       if (!fotosSeleccionadas.length) return [];
       const urls = [];
