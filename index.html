@@ -197,341 +197,487 @@
   </style>
 </head>
 <body>
-  <!-- PORTADA VISUAL DANKO MINI HISTORIAS (DKM) -->
-<section class="dkm-hero-showcase" aria-label="Presentación Danko Mini Historias">
-  <div class="dkm-hero-top">
-    <div class="dkm-emblem-box">
-      <div class="dkm-wings">
-        <span class="dkm-crown">♛</span>
-        <span class="dkm-letters">DKM</span>
-      </div>
+    <!-- PORTADA VISUAL DANKO MINI HISTORIAS (DKM) - DISEÑO EMBLEMA ALADO -->
+<section class="dkm-hero-pro" aria-label="Portada Danko Mini Historias">
+  <!-- Fondo cósmico con destellos y cinta de película -->
+  <div class="dkm-stars-layer" aria-hidden="true"></div>
+  <div class="dkm-filmstrip dkm-film-left" aria-hidden="true"></div>
+  <div class="dkm-filmstrip dkm-film-right" aria-hidden="true"></div>
+
+  <!-- Cabecera con Emblema Alado DKM + Libro Mágico -->
+  <div class="dkm-banner-header">
+    <!-- Emblema Alado Metálico DKM -->
+    <div class="dkm-crest-container">
+      <svg class="dkm-crest-svg" viewBox="0 0 640 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo DKM Danko Mini Historias">
+        <defs>
+          <linearGradient id="metalSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="35%" stop-color="#cbd5e1"/>
+            <stop offset="55%" stop-color="#475569"/>
+            <stop offset="75%" stop-color="#f8fafc"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+          <linearGradient id="neonBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="50%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#60a5fa"/>
+          </linearGradient>
+          <linearGradient id="darkPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#020617"/>
+          </linearGradient>
+          <filter id="blueGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#38bdf8" flood-opacity="0.85"/>
+          </filter>
+        </defs>
+
+        <!-- Alas Izquierdas -->
+        <g filter="url(#blueGlow)" stroke="#38bdf8" stroke-width="1.5">
+          <path d="M235 125 C175 95, 95 65, 35 25 C65 75, 125 105, 215 135 Z" fill="url(#metalSilver)"/>
+          <path d="M225 140 C160 120, 85 100, 22 72 C62 112, 125 135, 212 152 Z" fill="url(#metalSilver)"/>
+          <path d="M218 156 C155 145, 90 135, 38 118 C75 150, 135 162, 210 168 Z" fill="url(#metalSilver)"/>
+          <path d="M215 172 C162 168, 108 165, 64 158 C100 180, 152 184, 212 182 Z" fill="url(#metalSilver)"/>
+          <path d="M220 186 C175 190, 130 192, 95 192 C128 206, 172 204, 222 196 Z" fill="url(#metalSilver)"/>
+        </g>
+
+        <!-- Alas Derechas -->
+        <g filter="url(#blueGlow)" stroke="#38bdf8" stroke-width="1.5">
+          <path d="M405 125 C465 95, 545 65, 605 25 C575 75, 515 105, 425 135 Z" fill="url(#metalSilver)"/>
+          <path d="M415 140 C480 120, 555 100, 618 72 C578 112, 515 135, 428 152 Z" fill="url(#metalSilver)"/>
+          <path d="M422 156 C485 145, 550 135, 602 118 C565 150, 505 162, 430 168 Z" fill="url(#metalSilver)"/>
+          <path d="M425 172 C478 168, 532 165, 576 158 C540 180, 488 184, 428 182 Z" fill="url(#metalSilver)"/>
+          <path d="M420 186 C465 190, 510 192, 545 192 C512 206, 468 204, 418 196 Z" fill="url(#metalSilver)"/>
+        </g>
+
+        <!-- Corona Superior -->
+        <g filter="url(#blueGlow)">
+          <path d="M268 74 L256 38 L286 56 L320 20 L354 56 L384 38 L372 74 Z" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="270" y="72" width="100" height="11" rx="4" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="1.2"/>
+          <polygon points="320,44 326,53 320,62 314,53" fill="#38bdf8"/>
+          <circle cx="288" cy="58" r="3.5" fill="#38bdf8"/>
+          <circle cx="352" cy="58" r="3.5" fill="#38bdf8"/>
+        </g>
+
+        <!-- Círculo Central Metálico -->
+        <circle cx="320" cy="148" r="66" fill="url(#darkPlate)" stroke="url(#metalSilver)" stroke-width="7" filter="url(#blueGlow)"/>
+        <circle cx="320" cy="148" r="59" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+
+        <!-- Monograma DKM -->
+        <g font-family="Arial Black, Impact, sans-serif" font-weight="900">
+          <!-- Letra D -->
+          <path d="M274 118 H296 C312 118 320 129 320 148 C320 167 312 178 296 178 H274 Z M285 129 V167 H294 C303 167 308 160 308 148 C308 136 303 129 294 129 Z" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="1"/>
+          <!-- Letra K alargada -->
+          <path d="M318 104 L329 98 V196 L318 190 Z" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="1"/>
+          <path d="M329 146 L354 116 H367 L341 146 L368 180 H354 L329 148 Z" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="1"/>
+          <!-- Letra M -->
+          <path d="M349 135 H357 L365 151 L373 135 H381 V168 H373 V149 L365 163 L357 149 V168 H349 Z" fill="url(#metalSilver)" stroke="#38bdf8" stroke-width="0.9"/>
+        </g>
+
+        <!-- Estandarte Inferior DANKO MINI HISTORIAS -->
+        <g filter="url(#blueGlow)">
+          <path d="M125 216 L152 204 H488 L515 216 L496 238 H144 Z" fill="url(#darkPlate)" stroke="url(#metalSilver)" stroke-width="3.5"/>
+          <path d="M112 216 L136 207 L128 216 L136 225 Z" fill="#38bdf8"/>
+          <path d="M528 216 L504 207 L512 216 L504 225 Z" fill="#38bdf8"/>
+          <text x="320" y="229" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5" fill="url(#metalSilver)">DANKO MINI HISTORIAS</text>
+        </g>
+
+        <!-- Subtítulo y Ornamento Diamante -->
+        <line x1="175" y1="254" x2="215" y2="254" stroke="#38bdf8" stroke-width="2"/>
+        <text x="320" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#e2e8f0">HISTORIAS CORTAS, GRANDES EMOCIONES</text>
+        <line x1="425" y1="254" x2="465" y2="254" stroke="#38bdf8" stroke-width="2"/>
+        <polygon points="320,268 332,283 320,298 308,283" fill="url(#neonBlue)" stroke="#ffffff" stroke-width="1.5"/>
+      </svg>
     </div>
 
-    <div class="dkm-title-group">
-      <h1 class="dkm-main-title">DANKO <span>MINI HISTORIAS</span></h1>
-      <p class="dkm-tagline">Crea • Edita • Comparte</p>
+    <!-- Libro Mágico Resplandeciente -->
+    <div class="dkm-floating-book" aria-hidden="true">
+      <div class="dkm-sunburst"></div>
+      <svg class="dkm-open-book-svg" viewBox="0 0 200 135" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 42 C70 22, 32 22, 12 34 V112 C32 100, 70 100, 100 120 C130 100, 168 100, 188 112 V34 C168 22, 130 22, 100 42 Z" fill="#1e1b4b" stroke="#fbbf24" stroke-width="3.5"/>
+        <path d="M100 42 C72 26, 38 26, 18 37 V105 C38 94, 72 94, 100 113" fill="#fffbeb"/>
+        <path d="M100 42 C128 26, 162 26, 182 37 V105 C162 94, 128 94, 100 113" fill="#fef3c7"/>
+        <line x1="100" y1="42" x2="100" y2="120" stroke="#d97706" stroke-width="3"/>
+        <path d="M100 44 L64 8 M100 44 L138 6 M100 44 L100 2" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="52,18 55,24 61,25 56,29 58,35 52,32 46,35 48,29 43,25 49,24" fill="#fde047"/>
+        <polygon points="150,14 153,20 159,21 154,25 156,31 150,28 144,31 146,25 141,21 147,20" fill="#fde047"/>
+        <path d="M22 92 C60 128, 145 128, 184 82" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="6 4"/>
+      </svg>
     </div>
   </div>
 
-  <div class="dkm-phones-grid">
-    <!-- Panel 1: Acceso y Código -->
-    <article class="dkm-phone-card">
-      <div class="dkm-phone-badge">DKM</div>
-      <h2 class="dkm-card-title">DANKO MINI HISTORIAS</h2>
-      <p class="dkm-card-sub">Tu imaginación, tus historias con IA</p>
-      <button type="button" class="dkm-pill-btn dkm-pill-purple" onclick="document.getElementById('tituloInput')?.focus()">
-        Iniciar Sesión
-      </button>
-      <button type="button" class="dkm-pill-btn dkm-pill-dark" onclick="document.getElementById('temaInput')?.focus()">
-        Canjear Código
-      </button>
-      <p class="dkm-card-foot">¿No tienes cuenta? Regístrate</p>
-    </article>
-
-    <!-- Panel 2: Generador con IA -->
-    <article class="dkm-phone-card dkm-phone-center">
-      <div class="dkm-mini-header">♛ Mini Historias</div>
-      <p class="dkm-center-heading">Crea tus<br><strong>Mini Historias con IA</strong></p>
-      <button type="button" class="dkm-pill-btn dkm-pill-grad" onclick="document.getElementById('btnEnviar')?.scrollIntoView({ behavior: 'smooth' })">
-        ▶ Comenzar
-      </button>
-      <ul class="dkm-menu-list">
-        <li>✦ Generar Historia</li>
-        <li>▣ Crear Video</li>
-        <li>❏ Mis Historias</li>
-        <li>● Mi Perfil</li>
-      </ul>
-      <p class="dkm-card-italic">Deja volar tu imaginación</p>
-    </article>
-
-    <!-- Panel 3: Mis Historias -->
-    <article class="dkm-phone-card">
-      <div class="dkm-mini-header">← Mis Historias</div>
-      <div class="dkm-story-thumbs">
-        <div class="dkm-thumb-box">▶ Episodio 1 · Animación 3D</div>
-        <div class="dkm-thumb-box">▶ Episodio 2 · Aventura</div>
-        <div class="dkm-thumb-box">▶ Episodio 3 · Emoción</div>
+  <!-- Tres Teléfonos de Vista Previa Interactiva -->
+  <div class="dkm-phones-showcase">
+    <!-- Teléfono 1: Acceso DKM -->
+    <article class="dkm-phone-mockup">
+      <div class="dkm-phone-notch"></div>
+      <div class="dkm-phone-inner dkm-bg-galaxy">
+        <div class="dkm-mini-crest">♛ DKM</div>
+        <h2 class="dkm-phone-title">DANKO<br><span>MINI HISTORIAS</span></h2>
+        <p class="dkm-phone-subtitle">Tu imaginación,<br>tus historias con IA</p>
+        <button type="button" class="dkm-action-pill dkm-pill-violet" onclick="document.getElementById('tituloInput')?.focus()">
+          👤 Iniciar Sesión
+        </button>
+        <button type="button" class="dkm-action-pill dkm-pill-outline" onclick="document.getElementById('temaInput')?.focus()">
+          🎁 Canjear Código
+        </button>
+        <span class="dkm-small-link">¿No tienes cuenta? Regístrate</span>
       </div>
-      <ul class="dkm-check-list">
-        <li>✔ Genera historias con IA</li>
-        <li>✔ Crea videos automáticamente</li>
-        <li>✔ Guarda tus proyectos</li>
-        <li>✔ Comparte en tus redes</li>
-      </ul>
+    </article>
+
+    <!-- Teléfono 2: Crea tus Mini Historias con IA -->
+    <article class="dkm-phone-mockup dkm-phone-highlight">
+      <div class="dkm-phone-notch"></div>
+      <div class="dkm-phone-inner dkm-bg-magic">
+        <div class="dkm-app-bar">
+          <span>☰</span>
+          <strong>♛ Mini Historias</strong>
+          <span>👤</span>
+        </div>
+        <div class="dkm-book-card-mini">📖 ✨</div>
+        <p class="dkm-phone-heading">Crea tus<br><strong>Mini Historias con IA</strong></p>
+        <button type="button" class="dkm-action-pill dkm-pill-royal" onclick="document.getElementById('btnEnviar')?.scrollIntoView({ behavior: 'smooth' })">
+          ▶ Comenzar
+        </button>
+        <ul class="dkm-phone-nav">
+          <li>✦ Generar Historia</li>
+          <li>🎬 Crear Video</li>
+          <li>📁 Mis Historias</li>
+          <li>👤 Mi Perfil</li>
+        </ul>
+        <span class="dkm-quote-bottom">Deja volar tu imaginación</span>
+      </div>
+    </article>
+
+    <!-- Teléfono 3: Mis Historias -->
+    <article class="dkm-phone-mockup">
+      <div class="dkm-phone-notch"></div>
+      <div class="dkm-phone-inner dkm-bg-night">
+        <div class="dkm-app-bar">
+          <span>← Mis Historias</span>
+          <span>▤</span>
+        </div>
+        <div class="dkm-episodes-stack">
+          <div class="dkm-ep-banner dkm-ep-1">
+            <span>Noche de Estrellas</span>
+            <b>▶</b>
+          </div>
+          <div class="dkm-ep-banner dkm-ep-2">
+            <span>El Pequeño Viajero</span>
+            <b>▶</b>
+          </div>
+          <div class="dkm-ep-banner dkm-ep-3">
+            <span>Atardecer Dorado</span>
+            <b>▶</b>
+          </div>
+        </div>
+        <ul class="dkm-checklist-box">
+          <li>☑ Genera historias con IA</li>
+          <li>☑ Crea videos automáticamente</li>
+          <li>☑ Guarda tus proyectos</li>
+          <li>☑ Comparte en tus redes</li>
+        </ul>
+      </div>
     </article>
   </div>
 </section>
 
 <style>
-  .dkm-hero-showcase {
-    max-width: 980px;
+  .dkm-hero-pro {
+    position: relative;
+    max-width: 1040px;
     margin: 0 auto 28px auto;
-    padding: 24px 18px;
-    border-radius: 20px;
-    background: radial-gradient(circle at top center, #1f2b6c 0%, #0d1330 58%, #070a1a 100%);
-    border: 1px solid rgba(118, 169, 255, 0.35);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    padding: 22px 16px 28px 16px;
+    border-radius: 24px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 38% 18%, rgba(56, 189, 248, 0.25), transparent 42%),
+      radial-gradient(circle at 82% 22%, rgba(250, 204, 21, 0.28), transparent 36%),
+      radial-gradient(circle at 50% 75%, rgba(109, 40, 217, 0.34), transparent 58%),
+      linear-gradient(170deg, #060919 0%, #111338 52%, #060814 100%);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
     color: #ffffff;
   }
 
-  .dkm-hero-top {
+  .dkm-stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 14% 22%, #ffffff, transparent),
+      radial-gradient(2px 2px at 28% 68%, #fde047, transparent),
+      radial-gradient(2.5px 2.5px at 74% 16%, #93c5fd, transparent),
+      radial-gradient(2px 2px at 88% 58%, #fde047, transparent),
+      radial-gradient(1.5px 1.5px at 52% 44%, #ffffff, transparent);
+    opacity: 0.75;
+  }
+
+  .dkm-filmstrip {
+    position: absolute;
+    width: 240px;
+    height: 36px;
+    pointer-events: none;
+    opacity: 0.22;
+    border-top: 3px dashed #93c5fd;
+    border-bottom: 3px dashed #93c5fd;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.35), transparent);
+  }
+
+  .dkm-film-left {
+    bottom: 68px;
+    left: -24px;
+    transform: rotate(-14deg);
+  }
+
+  .dkm-film-right {
+    top: 120px;
+    right: -28px;
+    transform: rotate(22deg);
+  }
+
+  .dkm-banner-header {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    margin-bottom: 24px;
-    text-align: center;
+    gap: 14px;
+    margin-bottom: 22px;
   }
 
-  .dkm-emblem-box {
-    padding: 12px 22px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.25));
-    border: 1px solid rgba(125, 211, 252, 0.5);
+  .dkm-crest-container {
+    flex: 1 1 340px;
+    max-width: 580px;
   }
 
-  .dkm-crown {
+  .dkm-crest-svg {
+    width: 100%;
+    height: auto;
     display: block;
-    font-size: 22px;
-    color: #facc15;
-    line-height: 1;
-    margin-bottom: 2px;
   }
 
-  .dkm-letters {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, #e0f2fe, #60a5fa, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .dkm-floating-book {
+    position: relative;
+    width: 175px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .dkm-main-title {
-    margin: 0;
-    font-size: 32px;
-    line-height: 1.08;
-    font-weight: 900;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+  .dkm-sunburst {
+    position: absolute;
+    width: 135px;
+    height: 95px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.65), rgba(245, 158, 11, 0.15) 60%, transparent 75%);
+    filter: blur(8px);
   }
 
-  .dkm-main-title span {
-    display: block;
-    color: #fbbf24;
-    font-size: 26px;
+  .dkm-open-book-svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
 
-  .dkm-tagline {
-    margin: 6px 0 0 0;
-    font-size: 15px;
-    font-weight: 600;
-    color: #cbd5e1;
-  }
-
-  .dkm-phones-grid {
+  .dkm-phones-showcase {
+    position: relative;
+    z-index: 1;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 18px;
+    max-width: 860px;
+    margin: 0 auto;
   }
 
-  .dkm-phone-card {
-    background: linear-gradient(180deg, #161842 0%, #0b0d24 100%);
-    border: 1px solid rgba(139, 92, 246, 0.45);
-    border-radius: 18px;
-    padding: 16px 14px;
+  .dkm-phone-mockup {
+    position: relative;
+    padding: 8px;
+    border-radius: 28px;
+    background: linear-gradient(155deg, #64748b 0%, #0f172a 45%, #3b0764 100%);
+    border: 1.5px solid rgba(147, 197, 253, 0.5);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+  }
+
+  .dkm-phone-highlight {
+    border-color: rgba(253, 224, 71, 0.75);
+    box-shadow: 0 18px 40px rgba(124, 58, 237, 0.5);
+  }
+
+  .dkm-phone-notch {
+    width: 68px;
+    height: 5px;
+    border-radius: 999px;
+    background: #020617;
+    margin: 0 auto 6px auto;
+  }
+
+  .dkm-phone-inner {
+    border-radius: 21px;
+    padding: 14px 12px;
+    min-height: 295px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: space-between;
     text-align: center;
     gap: 8px;
   }
 
-  .dkm-phone-badge {
-    font-size: 22px;
-    font-weight: 900;
-    color: #93c5fd;
-    letter-spacing: 1px;
+  .dkm-bg-galaxy {
+    background: radial-gradient(circle at top, rgba(59, 130, 246, 0.35), transparent 55%), linear-gradient(180deg, #131642 0%, #07091c 100%);
   }
 
-  .dkm-card-title {
-    margin: 0;
+  .dkm-bg-magic {
+    background: radial-gradient(circle at top, rgba(245, 158, 11, 0.28), rgba(124, 58, 237, 0.32) 48%, #090b22 100%);
+  }
+
+  .dkm-bg-night {
+    background: radial-gradient(circle at top, rgba(37, 99, 235, 0.32), transparent 55%), linear-gradient(180deg, #11163d 0%, #080a1f 100%);
+  }
+
+  .dkm-mini-crest {
+    padding: 5px 14px;
+    border-radius: 999px;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 900;
+    color: #e2e8f0;
+    background: linear-gradient(135deg, #1e3a8a, #4c1d95);
+    border: 1px solid #38bdf8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
   }
 
-  .dkm-card-sub {
-    margin: 0 0 4px 0;
+  .dkm-phone-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.12;
+    color: #ffffff;
+  }
+
+  .dkm-phone-title span {
+    font-size: 14px;
+    color: #93c5fd;
+  }
+
+  .dkm-phone-subtitle {
+    margin: 0;
     font-size: 12px;
     color: #cbd5e1;
   }
 
-  .dkm-pill-btn {
+  .dkm-action-pill {
     width: 100%;
     border: none;
     border-radius: 999px;
-    padding: 9px 14px;
-    font-size: 13px;
+    padding: 9px 12px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #ffffff;
     cursor: pointer;
   }
 
-  .dkm-pill-purple {
-    background: #7c3aed;
+  .dkm-pill-violet {
+    background: linear-gradient(90deg, #7c3aed, #6366f1);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.45);
   }
 
-  .dkm-pill-dark {
-    background: #1e293b;
-    border: 1px solid #475569;
+  .dkm-pill-outline {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.55);
   }
 
-  .dkm-pill-grad {
+  .dkm-pill-royal {
     background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.5);
   }
 
-  .dkm-card-foot {
-    margin: 4px 0 0 0;
-    font-size: 11px;
+  .dkm-small-link {
+    font-size: 10.5px;
     color: #94a3b8;
   }
 
-  .dkm-mini-header {
+  .dkm-app-bar {
     width: 100%;
-    font-size: 13px;
-    font-weight: 700;
-    color: #e2e8f0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    padding-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #f8fafc;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
-  .dkm-center-heading {
-    margin: 2px 0;
-    font-size: 14px;
+  .dkm-book-card-mini {
+    font-size: 24px;
+    padding: 6px 16px;
+    border-radius: 12px;
+    background: radial-gradient(circle, rgba(253, 224, 71, 0.35), rgba(109, 40, 217, 0.25));
+    border: 1px solid rgba(253, 224, 71, 0.4);
+  }
+
+  .dkm-phone-heading {
+    margin: 0;
+    font-size: 13.5px;
     line-height: 1.25;
   }
 
-  .dkm-menu-list,
-  .dkm-check-list {
+  .dkm-phone-nav,
+  .dkm-checklist-box {
     list-style: none;
     padding: 0;
-    margin: 4px 0;
+    margin: 0;
     width: 100%;
     text-align: left;
-    font-size: 12px;
-    line-height: 1.55;
+    font-size: 11.5px;
+    line-height: 1.6;
     color: #e2e8f0;
   }
 
-  .dkm-card-italic {
-    margin: 2px 0 0 0;
-    font-size: 11px;
-    font-style: italic;
-    color: #c4b5fd;
+  .dkm-checklist-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 12px;
+    padding: 8px 10px;
   }
 
-  .dkm-story-thumbs {
+  .dkm-quote-bottom {
+    font-size: 11px;
+    font-style: italic;
+    color: #fde68a;
+  }
+
+  .dkm-episodes-stack {
     width: 100%;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
 
-  .dkm-thumb-box {
-    background: linear-gradient(90deg, rgba(37, 99, 235, 0.35), rgba(124, 58, 237, 0.35));
-    border: 1px solid rgba(147, 197, 253, 0.35);
-    border-radius: 8px;
-    padding: 7px 10px;
+  .dkm-ep-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 10px;
     font-size: 11px;
     font-weight: 700;
-    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .dkm-ep-1 {
+    background: linear-gradient(90deg, #1d4ed8, #4338ca);
+  }
+
+  .dkm-ep-2 {
+    background: linear-gradient(90deg, #0369a1, #b45309);
+  }
+
+  .dkm-ep-3 {
+    background: linear-gradient(90deg, #831843, #c2410c);
   }
 </style>
-  <div class="app">
-    <div class="header">
-      <h1>DANKO MINI HISTORIAS</h1>
-      <p>Formato vertical 1080×1920 • 90s (6 escenas × 15s)</p>
-      <div class="badge-vip">Creador VIP: Danko • Episodio 1 Gratis</div>
-    </div>
-
-    <div class="card">
-      <h2>Crear Mini Historia (90s)</h2>
-
-      <label for="tituloInput">Título de la historia</label>
-      <input id="tituloInput" type="text" placeholder="Ej: El secreto del faro" />
-
-      <label for="temaInput">Idea o tema de la historia</label>
-      <textarea id="temaInput" placeholder="Describe qué pasa en la historia y cómo actúan los personajes..."></textarea>
-
-      <label for="estiloSelect">Estilo de personajes y animación</label>
-      <select id="estiloSelect">
-        <option value="Animacion 3D expresiva">1. Animación 3D expresiva</option>
-        <option value="Drama / misterio cinematografico">2. Drama / misterio cinematográfico</option>
-        <option value="Aventura infantil / animacion 3D tierna">3. Aventura infantil / animación 3D tierna</option>
-        <option value="Comedia cotidiana / personajes caricaturescos">4. Comedia cotidiana / personajes caricaturescos</option>
-        <option value="Suspenso urbano / noir moderno">5. Suspenso urbano / noir moderno</option>
-        <option value="Fantasia epica / mundos magicos">6. Fantasía épica / mundos mágicos</option>
-        <option value="Romance / historias emocionales">7. Romance / historias emocionales</option>
-        <option value="Terror suave / creepypasta visual">8. Terror suave / creepypasta visual</option>
-      </select>
-
-      <label for="idiomaSelect">Idioma</label>
-      <select id="idiomaSelect">
-        <option value="es">Español</option>
-        <option value="en">Inglés</option>
-      </select>
-
-      <label for="fotosInput">Sube 1 o más fotos para incorporar a la historia (opcional)</label>
-      <input id="fotosInput" type="file" accept="image/*" multiple />
-      <div id="fotosPreview" class="fotos-preview"></div>
-
-      <button id="btnEnviar" class="btn btn-primary" onclick="enviarHistoria()">
-        ▶️ Generar Historia y Video (90s)
-      </button>
-      <div id="estadoEnvio" class="estado-msg"></div>
-    </div>
-
-    <div class="card">
-      <div class="list-top">
-        <h2 style="margin:0;">Mis Historias (DKM)</h2>
-        <button class="btn btn-refresh" onclick="cargarHistorias()">↻ Actualizar</button>
-      </div>
-      <div id="listaHistorias">Cargando historias...</div>
-    </div>
-  </div>
-
-  <div id="modalVideo" class="modal" onclick="cerrarModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h3 id="tituloModal" style="margin-top:0; color:#ffd166;">Reproduciendo historia</h3>
-      <video id="reproductorVideo" controls playsinline></video>
-      <button class="btn btn-primary" onclick="cerrarModal()">Cerrar reproductor</button>
-    </div>
-  </div>
-
-  <script>
-    const WEBHOOK_URL = "https://hook.us2.make.com/j9wqeqba35vjro3gyjk8g194l86e32ku";
-    const SUPABASE_URL = "https://bwaipieufuebqmdbsfy.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_5Rk8_PflofvyQhWKkKKIhA_RtY16Pvr";
-    const BUCKET_FOTOS = "fotos-historias";
-
-    let fotosSeleccionadas = [];
-
-    const fotosInputEl = document.getElementById("fotosInput");
-    if (fotosInputEl) {
-      fotosInputEl.addEventListener("change", (e) => {
-        fotosSeleccionadas = Array.from(e.target.files || []);
-        const preview = document.getElementById("fotosPreview");
-        if (!preview) return;
-        preview.innerHTML = "";
-        fotosSeleccionadas.forEach((file) => {
-          const img = document.createElement("img");
-          img.src = URL.createObjectURL(file);
-          preview.appendChild(img);
-        });
-      });
-    }
-
     async function subirFotosASupabase() {
       if (!fotosSeleccionadas.length) return [];
       const urls = [];
