@@ -678,8 +678,7 @@
     background: linear-gradient(90deg, #831843, #c2410c);
   }
 </style>
-  <script>
-    <div class="app">
+  <div class="app">
   <div class="header">
     <h1>DANKO MINI HISTORIAS</h1>
     <p>Formato vertical 1080×1920 • 90s</p>
@@ -739,6 +738,7 @@
     </div>
   </div>
 </div>
+<script>
     async function subirFotosASupabase() {
       if (!fotosSeleccionadas.length) return [];
       const urls = [];
@@ -764,7 +764,7 @@
       }
       return urls;
     }
-
+<script>
     async function enviarHistoria() {
       const tituloEl = document.getElementById("tituloInput");
       const temaEl = document.getElementById("temaInput");
