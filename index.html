@@ -743,6 +743,10 @@
   </div>
 </div>
 <script>
+const WEBHOOK_URL = "https://hook.us2.make.com/j9wqeqba35vjro3gyjk8g194l86e32ku";
+const SUPABASE_URL = "https://bwaipieufuebqmdebsfy.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3YWlwaWV1ZnVlYnFtZGVic2Z5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NTcyMTM3MCwiZXhwIjoyMTExMjk3MzcwfQ.kjdALmIBCHuQrv3ZbSpxIRKtS9j8gjSiGq7jV5jNxeI";
+const BUCKET_FOTOS = "fotos-historias";
     async function subirFotosASupabase() {
       if (!fotosSeleccionadas.length) return [];
       const urls = [];
