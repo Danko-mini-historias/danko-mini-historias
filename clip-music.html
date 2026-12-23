@@ -466,7 +466,35 @@ function loop(now) {
 }
         requestAnimationFrame(loop);
     });    
-      
+    const sendMakeBtn = document.getElementById("sendMakeBtn");
+if (sendMakeBtn) {
+  sendMakeBtn.addEventListener("click", async () => {
+    const payload = {
+      project: "danko-clip-music",
+      mode: currentMode,
+      title: (document.getElementById("titleInput")?.value || "").trim(),
+      charA: (document.getElementById("charA")?.value || "").trim(),
+      charB: (document.getElementById("charB")?.value || "").trim(),
+      sceneDesc: (document.getElementById("sceneDesc")?.value || "").trim(),
+      dropSec: parseFloat(document.getElementById("dropSec")?.value || 0),
+      durationSec: parseInt(document.getElementById("durationSec")?.value || 20, 10),
+      cutSpeed: parseFloat(document.getElementById("cutSpeed")?.value || 1.5),
+      aspectRatio: "9:16",
+      language: "es"
+    };
+    statusText.textContent = "Enviando datos a Make...";
+    try {
+      const res = await fetch("https://hook.us2.make.com/b2fj4goow6busxrrx9ernoj5g2wnnlat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      statusText.textContent = res.ok ? "Enviado a Make. Revisa el webhook." : "Error al enviar a Make.";
+    } catch (err) {
+      statusText.textContent = "Falló la conexión con Make.";
+    }
+  });
+}  
   </script>
 </body>
 </html>
