@@ -3,493 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danko Clip Music</title>
+  <title>Danko Clip Music — Creador 9:16 Independiente</title>
   <style>
     :root {
       --bg: #0b0d17;
       --card: #15192b;
       --accent: #00e5ff;
       --accent2: #ff2e88;
-      --gold: #ffbe0b;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --text: #f3f6ff;
+      --muted: #9aa3bd;
+      --border: #252b45;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body {
-      background: radial-gradient(circle at top, #1b2240 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
       padding: 16px;
+      display: flex;
+      justify-content: center;
     }
-    .app { max-width: 480px; margin: 0 auto; }
-    header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding: 14px;
-      background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,46,136,0.12));
-      border: 1px solid rgba(255,255,255,0.12);
+    .app { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 14px; }
+    .hero {
+      background: linear-gradient(135deg, #1b2240, #2a1838);
+      border: 1px solid var(--border);
       border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
     }
-    .logo-wings { font-size: 28px; letter-spacing: 2px; margin-bottom: 4px; }
-    h1 { font-size: 24px; font-weight: 800; }
-    header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .wing { width: 42px; height: 42px; margin-bottom: 8px; }
+    .hero h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.3px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
     .card {
       background: var(--card);
-      border: 1px solid rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: block; color: var(--accent); }
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 4px;
+    .card h2 { font-size: 0.95rem; color: var(--accent); font-weight: 700; }
+    label { font-size: 0.85rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: #0d1020;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
     }
+    input[type="file"] { width: 100%; color: var(--muted); font-size: 0.85rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mode-btn {
-      background: #0d101d;
-      color: var(--muted);
-      border: 1px solid rgba(255,255,255,0.14);
+      padding: 11px;
       border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 13px;
+      border: 1px solid var(--border);
+      background: #0d1020;
+      color: var(--text);
       font-weight: 700;
+      font-size: 0.88rem;
       cursor: pointer;
     }
     .mode-btn.active {
-      color: #fff;
       border-color: var(--accent2);
-      background: linear-gradient(135deg, rgba(255,46,136,0.28), rgba(0,229,255,0.16));
-      box-shadow: 0 0 12px rgba(255,46,136,0.3);
+      background: rgba(255, 46, 136, 0.14);
     }
-    .vs-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    input[type="text"], input[type="number"], textarea, select {
-      width: 100%;
-      background: #0d101d;
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-    textarea { min-height: 75px; resize: vertical; }
-    input[type="file"] { width: 100%; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .styles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .style-btn {
-      background: #0d101d;
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 12px;
-      padding: 10px 8px;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      cursor: pointer;
-    }
-    .style-btn.active {
-      border-color: var(--accent);
-      background: rgba(0,229,255,0.16);
-      box-shadow: 0 0 12px rgba(0,229,255,0.28);
-    }
-    .preview-box {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 360px;
-      background: #080a12;
-      border: 1px dashed rgba(255,255,255,0.25);
-      border-radius: 14px;
-      overflow: hidden;
-      position: relative;
+    .preview-wrap {
       display: flex;
-      flex-direction: column;
-      align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 16px;
-      margin-bottom: 10px;
+      background: #070910;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px;
     }
-    .preview-box img {
-      position: absolute;
-      inset: 0;
+    canvas {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.42;
-    }
-    .preview-content { position: relative; z-index: 2; width: 100%; }
-    .badge {
-      display: inline-block;
-      background: rgba(255,46,136,0.9);
-      padding: 4px 10px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .vs-banner {
-      display: none;
-      margin-top: 10px;
-      padding: 8px 10px;
+      max-width: 270px;
+      aspect-ratio: 9 / 16;
       border-radius: 12px;
-      background: rgba(0,0,0,0.65);
-      border: 1px solid rgba(255,190,11,0.55);
-      font-weight: 800;
-      font-size: 14px;
-      color: var(--gold);
+      background: #000;
     }
-    .drop-tag {
-      display: block;
-      font-size: 11px;
-      color: #fff;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-    audio { width: 100%; margin-top: 6px; }
     .btn {
       width: 100%;
       border: none;
       border-radius: 12px;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: 700;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
       cursor: pointer;
-      color: #071018;
-      background: linear-gradient(90deg, var(--accent), #4facfe);
     }
-    .btn.battle {
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), #00a6ff);
+      color: #050814;
+    }
+    .btn-battle {
+      background: linear-gradient(90deg, var(--accent2), #ff7a00);
       color: #fff;
-      background: linear-gradient(90deg, var(--accent2), #ff6b00);
     }
-    .btn-secondary {
-      background: #232a45;
+    .btn-ghost {
+      background: #1e2440;
       color: var(--text);
-      margin-top: 8px;
+      border: 1px solid var(--border);
     }
-    .share-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .share-btn {
-      text-decoration: none;
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      font-size: 0.85rem;
+      color: var(--accent);
       text-align: center;
-      padding: 10px 6px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: white;
+      min-height: 20px;
     }
-    .tk { background: #111; border: 1px solid #444; }
-    .yt { background: #dc2626; }
+    .thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .thumbs img {
+      width: 48px; height: 64px; object-fit: cover;
+      border-radius: 8px; border: 1px solid var(--border);
+    }
+    .social { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .social a {
+      text-decoration: none; text-align: center; padding: 10px 6px;
+      border-radius: 10px; font-weight: 700; font-size: 0.82rem; color: #fff;
+    }
+    .tk { background: #111; border: 1px solid #333; }
+    .yt { background: #d91c1c; }
     .fb { background: #1877f2; }
-    .prompt-out {
-      background: #080a12;
-      border: 1px solid rgba(0,229,255,0.35);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 13px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      margin-top: 10px;
-      display: none;
+    .nav-back {
+      text-align: center; font-size: 0.82rem; color: var(--muted); text-decoration: none;
+      display: block; padding: 6px;
     }
-    .battle-fields { display: none; }
-    .battle-fields.show { display: block; }
-    .helper { font-size: 12px; color: var(--muted); margin-top: -4px; margin-bottom: 10px; }
   </style>
 </head>
 <body>
   <div class="app">
-    <header>
-      <div class="logo-wings">🪽</div>
+    <div class="hero">
+      <svg class="wing" viewBox="0 0 64 64" fill="none">
+        <path d="M8 46C18 46 30 38 40 24C44 18 50 12 56 10C48 20 40 30 28 38C20 43 14 45 8 46Z" fill="#fff"/>
+        <path d="M12 52C24 52 36 44 46 30C50 24 54 20 58 18C50 28 42 38 30 46C22 50 17 51 12 52Z" fill="#00e5ff" opacity="0.85"/>
+      </svg>
       <h1>Danko Clip Music</h1>
-      <p>Convierte tus canciones de Suno en videoclips IA (9:16)</p>
-    </header>
-
-    <div class="card">
-      <label class="label">Modo del videoclip</label>
+      <p>Crea tu video real 9:16 con MP3 + fotos, flash en el drop y descarga directa</p>
+    </div>
+        <div class="card">
+      <h2>Modo del videoclip</h2>
       <div class="mode-switch">
-        <button type="button" class="mode-btn active" id="modeStory">🎬 Historia / Solista</button>
-        <button type="button" class="mode-btn" id="modeBattle">⚔️ Batalla (A vs. B)</button>
+        <button class="mode-btn active" id="modeSolo" type="button">🎬 Historia / Solista</button>
+        <button class="mode-btn" id="modeBattle" type="button">⚔️ Batalla (A vs. B)</button>
       </div>
     </div>
 
     <div class="card">
-      <label class="label">1. Tu canción de Suno (MP3)</label>
+      <h2>1. Tu canción de Suno (MP3)</h2>
       <input type="file" id="audioInput" accept="audio/*" />
-      <audio id="audioPlayer" controls style="display:none;"></audio>
+      <audio id="audioPlayer" controls style="width:100%; display:none; margin-top:6px;"></audio>
 
-      <label class="label" style="margin-top:10px;">Título del videoclip</label>
-      <input type="text" id="songTitle" placeholder="Ej: Himno de medianoche" />
+      <label for="titleInput">Título en pantalla</label>
+      <input type="text" id="titleInput" placeholder="Ej: Goku vs Krilin — Turn Up The Bass" />
 
-      <div class="battle-fields" id="battleFields">
-        <label class="label" style="color:var(--gold);">Luchadores (Personaje A vs. B)</label>
-        <div class="vs-grid">
-          <input type="text" id="charA" placeholder="Personaje A (ej: Guerrero)" />
-          <input type="text" id="charB" placeholder="Personaje B (ej: Sombra)" />
+      <div class="row" id="battleRow" style="display:none;">
+        <div>
+          <label for="charA">Personaje A</label>
+          <input type="text" id="charA" placeholder="Goku" />
         </div>
-        <label class="label" style="color:var(--gold);">Segundo del drop / golpe principal</label>
-        <input type="number" id="dropSec" min="1" max="180" value="12" placeholder="Ej: 12" />
-        <p class="helper">En ese segundo se sincroniza el impacto en cámara lenta.</p>
-
-        <label class="label" style="color:var(--gold);">Ritmo de cortes de cámara</label>
-        <select id="cutPace">
-          <option value="rapido">Rápido (cada 1.5–2 s · tipo TikTok épico)</option>
-          <option value="muyrapido">Muy rápido (cada 1 s · coro / cántico)</option>
-          <option value="cinematico">Cinematográfico (cada 3 s · planos amplios)</option>
-        </select>
+        <div>
+          <label for="charB">Personaje B</label>
+          <input type="text" id="charB" placeholder="Krilin" />
+        </div>
       </div>
 
-      <label class="label">Letra clave o idea de la escena</label>
-      <textarea id="songLyrics" placeholder="Pega una estrofa o describe el escenario (estadio nocturno, calle con lluvia, arena épica...)"></textarea>
+      <div class="row">
+        <div>
+          <label for="dropSec">Segundo del drop (flash)</label>
+          <input type="number" id="dropSec" value="12" min="1" max="120" />
+        </div>
+        <div>
+          <label for="durationSec">Duración del clip (s)</label>
+          <select id="durationSec">
+            <option value="15">15 seg (Short rápido)</option>
+            <option value="20" selected>20 seg (Ideal TikTok)</option>
+            <option value="30">30 seg</option>
+            <option value="45">45 seg</option>
+          </select>
+        </div>
+      </div>
 
-      <label class="label">Idioma del prompt</label>
-      <select id="langSelect">
-        <option value="es">Español</option>
-        <option value="en">Inglés (recomendado para generadores IA)</option>
+      <label for="cutSpeed">Ritmo de cortes</label>
+      <select id="cutSpeed">
+        <option value="1.5" selected>Rápido (cada 1.5 s · épico)</option>
+        <option value="2.5">Medio (cada 2.5 s)</option>
+        <option value="4">Lento (cada 4 s)</option>
       </select>
     </div>
 
     <div class="card">
-      <label class="label">2. Elige 1 de los 8 estilos de personaje</label>
-      <div class="styles-grid" id="stylesGrid"></div>
+      <h2>2. Sube de 1 a 6 fotos (tus escenas)</h2>
+      <input type="file" id="imgInput" accept="image/*" multiple />
+      <div class="thumbs" id="thumbs"></div>
+      <div class="preview-wrap">
+        <canvas id="canvas" width="720" height="1280"></canvas>
+      </div>
+      <div class="status" id="statusText">Sube tu MP3 y al menos 1 foto para crear el video.</div>
+      <button class="btn btn-primary" id="renderBtn" type="button">🎬 Crear y Descargar Video Real (9:16)</button>
+      <a class="btn btn-ghost" id="downloadLink" style="display:none; text-align:center; text-decoration:none;" download="danko-clip-music.mp4">⬇️ Volver a descargar video</a>
     </div>
 
     <div class="card">
-      <label class="label">3. Foto de referencia (opcional)</label>
-      <input type="file" id="photoInput" accept="image/*" />
-      <div class="preview-box" id="previewBox">
-        <img id="previewImg" style="display:none;" alt="Vista previa" />
-        <div class="preview-content">
-          <div class="badge" id="styleBadge">🎬 Cinematográfico</div>
-          <div id="previewTitle" style="font-size:18px;font-weight:800;">Tu Videoclip 9:16</div>
-          <div style="font-size:12px;color:#cbd5e1;margin-top:4px;" id="previewSub">Sube tu MP3 y genera tu guion visual</div>
-          <div class="vs-banner" id="vsBanner">
-            <span id="vsText">Personaje A ⚡ Personaje B</span>
-            <span class="drop-tag" id="dropTag">Drop en 0:12 · 6 cortes de cámara</span>
-          </div>
-        </div>
-      </div>
-
-      <button class="btn" id="genBtn">Generar Prompt de Videoclip IA</button>
-      <div class="prompt-out" id="promptOut"></div>
-      <button class="btn btn-secondary" id="copyBtn" style="display:none;">Copiar Prompt</button>
-    </div>
-
-    <div class="card">
-      <label class="label">4. Compartir en redes</label>
-      <div class="share-row">
-        <a class="share-btn tk" href="https://www.tiktok.com/upload" target="_blank">TikTok</a>
-        <a class="share-btn yt" href="https://studio.youtube.com/" target="_blank">YouTube</a>
-        <a class="share-btn fb" href="https://www.facebook.com/" target="_blank">Facebook</a>
+      <h2>3. Subir a tus redes</h2>
+      <div class="social">
+        <a class="tk" href="https://www.tiktok.com/upload" target="_blank">TikTok</a>
+        <a class="yt" href="https://studio.youtube.com/" target="_blank">YouTube</a>
+        <a class="fb" href="https://www.facebook.com/" target="_blank">Facebook</a>
       </div>
     </div>
+
+    <a class="nav-back" href="index.html">← Ir a Danko Mini Historias</a>
   </div>
     <script>
-    const styles = [
-      { id: "cinematografico", label: "🎬 Cinematográfico", desc: "cinematic realistic lighting, dramatic camera angles, 4k film look" },
-      { id: "anime", label: "🌸 Anime", desc: "high-quality Japanese anime style, vibrant colors, dynamic action frames" },
-      { id: "pixar3d", label: "🧸 3D Animado", desc: "3D Pixar-style animated character, soft expressive lighting, detailed textures" },
-      { id: "comic", label: "💥 Cómic / Urbano", desc: "bold comic book illustration, halftone shading, high-contrast outlines" },
-      { id: "acuarela", label: "🎨 Acuarela", desc: "hand-painted watercolor animation, dreamy pastel brushstrokes, artistic flow" },
-      { id: "cyberpunk", label: "🤖 Cyberpunk Neón", desc: "futuristic cyberpunk neon city, glowing magenta and cyan lights, rain reflections" },
-      { id: "stopmotion", label: "🪵 Stop Motion", desc: "claymation stop-motion aesthetic, handcrafted textures, warm studio lighting" },
-      { id: "fantasia", label: "🐉 Fantasía Épica", desc: "epic dark fantasy world, magical glowing particles, dramatic atmosphere" }
-    ];
+    let currentMode = "solo";
+    let loadedImages = [];
+    let audioFile = null;
+    let isRecording = false;
 
-    let selectedStyle = styles[0];
-    let currentMode = "story";
-
-    const grid = document.getElementById("stylesGrid");
-    const badge = document.getElementById("styleBadge");
-    const modeStory = document.getElementById("modeStory");
+    const modeSolo = document.getElementById("modeSolo");
     const modeBattle = document.getElementById("modeBattle");
-    const battleFields = document.getElementById("battleFields");
-    const vsBanner = document.getElementById("vsBanner");
-    const vsText = document.getElementById("vsText");
-    const dropTag = document.getElementById("dropTag");
-    const genBtn = document.getElementById("genBtn");
-    const previewSub = document.getElementById("previewSub");
+    const battleRow = document.getElementById("battleRow");
+    const renderBtn = document.getElementById("renderBtn");
+    const audioInput = document.getElementById("audioInput");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const imgInput = document.getElementById("imgInput");
+    const thumbs = document.getElementById("thumbs");
+    const statusText = document.getElementById("statusText");
+    const downloadLink = document.getElementById("downloadLink");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
 
-    styles.forEach((st, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "style-btn" + (idx === 0 ? " active" : "");
-      btn.textContent = st.label;
-      btn.onclick = () => {
-        document.querySelectorAll(".style-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedStyle = st;
-        badge.textContent = st.label;
-      };
-      grid.appendChild(btn);
-    });
-
-    function formatTime(sec) {
-      const s = Math.max(0, parseInt(sec || 0, 10));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${m}:${r < 10 ? "0" : ""}${r}`;
-    }
-
-    function updateBattlePreview() {
-      const a = document.getElementById("charA").value.trim() || "Personaje A";
-      const b = document.getElementById("charB").value.trim() || "Personaje B";
-      const drop = document.getElementById("dropSec").value || 12;
-      vsText.textContent = `${a} ⚡ ${b}`;
-      dropTag.textContent = `Drop en ${formatTime(drop)} · 6 cortes de cámara`;
-    }
-
-    modeStory.addEventListener("click", () => {
-      currentMode = "story";
-      modeStory.classList.add("active");
+    modeSolo.addEventListener("click", () => {
+      currentMode = "solo";
+      modeSolo.classList.add("active");
       modeBattle.classList.remove("active");
-      battleFields.classList.remove("show");
-      vsBanner.style.display = "none";
-      previewSub.textContent = "Sube tu MP3 y genera tu guion visual";
-      genBtn.textContent = "Generar Prompt de Videoclip IA";
-      genBtn.classList.remove("battle");
+      battleRow.style.display = "none";
+      renderBtn.className = "btn btn-primary";
     });
 
     modeBattle.addEventListener("click", () => {
       currentMode = "battle";
       modeBattle.classList.add("active");
-      modeStory.classList.remove("active");
-      battleFields.classList.add("show");
-      vsBanner.style.display = "block";
-      previewSub.textContent = "Modo Batalla épica · tomas rápidas";
-      genBtn.textContent = "Generar 6 Tomas de Batalla IA";
-      genBtn.classList.add("battle");
-      updateBattlePreview();
+      modeSolo.classList.remove("active");
+      battleRow.style.display = "grid";
+      renderBtn.className = "btn btn-battle";
     });
 
-    ["charA", "charB", "dropSec"].forEach(id => {
-      document.getElementById(id).addEventListener("input", updateBattlePreview);
-    });
-
-    document.getElementById("audioInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const player = document.getElementById("audioPlayer");
-      player.src = URL.createObjectURL(file);
-      player.style.display = "block";
-      if (!document.getElementById("songTitle").value) {
-        const clean = file.name.replace(/\.[^/.]+$/, "");
-        document.getElementById("songTitle").value = clean;
-        document.getElementById("previewTitle").textContent = clean;
+    audioInput.addEventListener("change", (e) => {
+      audioFile = e.target.files[0];
+      if (audioFile) {
+        audioPlayer.src = URL.createObjectURL(audioFile);
+        audioPlayer.style.display = "block";
+        const cleanTitle = audioFile.name.replace(/\.[^/.]+$/, "");
+        if (!document.getElementById("titleInput").value) {
+          document.getElementById("titleInput").value = cleanTitle;
+        }
+        statusText.textContent = "Audio listo. Ahora sube tus fotos.";
       }
     });
 
-    document.getElementById("songTitle").addEventListener("input", (e) => {
-      document.getElementById("previewTitle").textContent = e.target.value || "Tu Videoclip 9:16";
+    imgInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files).slice(0, 6);
+      loadedImages = [];
+      thumbs.innerHTML = "";
+      files.forEach((file) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          loadedImages.push(img);
+          if (loadedImages.length === 1) drawFrame(0);
+        };
+        img.src = url;
+        const t = document.createElement("img");
+        t.src = url;
+        thumbs.appendChild(t);
+      });
+      statusText.textContent = `${files.length} foto(s) cargada(s).`;
     });
 
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const img = document.getElementById("previewImg");
-      img.src = URL.createObjectURL(file);
-      img.style.display = "block";
-    });
-
-    document.getElementById("genBtn").addEventListener("click", () => {
-      const title = document.getElementById("songTitle").value.trim() || "Mi canción";
-      const lyrics = document.getElementById("songLyrics").value.trim() || "Escenario oscuro con luces dramáticas y ritmo intenso.";
-      const lang = document.getElementById("langSelect").value;
-      const out = document.getElementById("promptOut");
-      const copyBtn = document.getElementById("copyBtn");
-
-      if (currentMode === "battle") {
-        const a = document.getElementById("charA").value.trim() || "Personaje A";
-        const b = document.getElementById("charB").value.trim() || "Personaje B";
-        const drop = document.getElementById("dropSec").value || 12;
-        const pace = document.getElementById("cutPace").value;
-        const paceTextEs = pace === "muyrapido" ? "cortes ultra rápidos cada 1 s" : pace === "cinematico" ? "tomas amplias cada 3 s" : "cortes rápidos cada 1.5–2 s";
-        const paceTextEn = pace === "muyrapido" ? "ultra-fast 1s beat-synced cuts" : pace === "cinematico" ? "sweeping 3s cinematic cuts" : "fast 1.5-2s TikTok-style cuts";
-
-        if (lang === "en") {
-          out.textContent =
-`Epic vertical battle music video (9:16) for "${title}" (Suno AI track).
-Fighters: ${a} vs ${b}.
-Style: ${selectedStyle.label} (${selectedStyle.desc}).
-Setting / Vibe: "${lyrics}".
-Editing pace: ${paceTextEn}. Main beat drop impact at ${formatTime(drop)}.
-Keep character faces, outfits, and colors strictly consistent across all shots.
-
-6 Rapid Camera Cuts:
-1. Establishing Wide Shot: ${a} and ${b} face off across the arena, wind blowing, tense silence before the beat.
-2. Fast Whip Pan + Dash: ${a} charges forward at explosive speed with motion blur and glowing energy trail.
-3. Extreme Close-Up: ${b} reacts in slow motion, eyes glowing, blocking the first strike with sparks flying.
-4. Low-Angle Tracking Shot: High-speed exchange of blows, handheld shaky camera circling both fighters.
-5. DROP IMPACT (${formatTime(drop)}) - Slow-Mo Freeze: Massive clash mid-air with shockwave, bright flash, flying debris.
-6. Final Hero Shot: Quick zoom out as both land in dramatic stances, ready for the next verse.
-
-No watermarks, crisp 4K motion, dynamic lighting synced to bass hits.`;
-        } else {
-          out.textContent =
-`Videoclip épico de batalla vertical (9:16) para "${title}" (canción de Suno).
-Luchadores: ${a} vs ${b}.
-Estilo de personaje: ${selectedStyle.label} (${selectedStyle.desc}).
-Escenario / Idea: "${lyrics}".
-Ritmo de edición: ${paceTextEs}. Impacto principal (drop) en el segundo ${formatTime(drop)}.
-Mantener exactamente la misma ropa, cara y colores de ambos personajes en todas las tomas.
-
-6 Cortes Rápidos de Cámara:
-1. Plano General Tenso: ${a} y ${b} frente a frente en el escenario, viento fuerte y tensión antes del primer golpe.
-2. Whip Pan + Arremetida Rápida: ${a} sale disparado con desenfoque de movimiento y rastro de energía.
-3. Primer Plano Extremo: ${b} reacciona con mirada intensa y bloquea el golpe soltando chispas.
-4. Contrapicado en Movimiento: Intercambio veloz de golpes con cámara en mano girando alrededor de ambos.
-5. IMPACTO DEL DROP (${formatTime(drop)}) - Cámara Lenta: Choque brutal en el aire con onda expansiva, destello de luz y partículas.
-6. Toma Final Épica: Alejamiento rápido (zoom out) mientras ambos caen en postura de pelea listos para el coro.
-
-Sin marcas de agua, iluminación intensa y cortes sincronizados al golpe del bajo.`;
-        }
+    function drawCover(img, zoom, shakeX, shakeY) {
+      const cw = canvas.width, ch = canvas.height;
+      const ir = img.width / img.height;
+      const cr = cw / ch;
+      let dw, dh;
+      if (ir > cr) {
+        dh = ch * zoom;
+        dw = dh * ir;
       } else {
-        if (lang === "en") {
-          out.textContent =
-`Vertical music video (9:16) for "${title}" (Suno AI track).
-Character & Visual Style: ${selectedStyle.label} (${selectedStyle.desc}).
-Use the uploaded protagonist reference photo for consistent character identity across all scenes.
-Scenes synced to the beat:
-1. Intro: Atmospheric establishing shot setting the mood of "${title}".
-2. Verse: Expressive close-ups matching the story: "${lyrics}".
-3. Chorus: High-energy dynamic camera movement, dramatic lighting, emotional peak.
-4. Outro: Memorable final frame with slow zoom out.
-No watermarks, crisp subtitles synced to vocals.`;
-        } else {
-          out.textContent =
-`Videoclip musical vertical (9:16) para "${title}" (canción creada en Suno).
-Estilo de personaje: ${selectedStyle.label} (${selectedStyle.desc}).
-Mantener el rostro/identidad de la foto del protagonista en todas las escenas.
-Escenas sincronizadas con el ritmo:
-1. Intro: Plano general atmosférico que presente la vibra de "${title}".
-2. Estrofa: Primeros planos expresivos basados en la letra: "${lyrics}".
-3. Coro: Movimiento de cámara dinámico, luces intensas y clímax emocional.
-4. Cierre: Toma final memorable con alejamiento lento.
-Sin marcas de agua, subtítulos claros al ritmo de la voz.`;
-        }
+        dw = cw * zoom;
+        dh = dw / ir;
+      }
+      const dx = (cw - dw) / 2 + shakeX;
+      const dy = (ch - dh) / 2 + shakeY;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    }
+
+    function drawFrame(t) {
+      const cw = canvas.width, ch = canvas.height;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, cw, ch);
+
+      const cutEvery = parseFloat(document.getElementById("cutSpeed").value) || 1.5;
+      const dropSec = parseFloat(document.getElementById("dropSec").value) || 12;
+      const title = document.getElementById("titleInput").value.trim();
+      const charA = document.getElementById("charA").value.trim() || "A";
+      const charB = document.getElementById("charB").value.trim() || "B";
+
+      if (loadedImages.length > 0) {
+        const idx = Math.floor(t / cutEvery) % loadedImages.length;
+        const localT = (t % cutEvery) / cutEvery;
+        const isDropHit = t >= dropSec && t <= dropSec + 0.5;
+        const zoom = 1.05 + localT * 0.14 + (isDropHit ? 0.18 : 0);
+        const shakeX = isDropHit ? (Math.random() - 0.5) * 28 : 0;
+        const shakeY = isDropHit ? (Math.random() - 0.5) * 28 : 0;
+        drawCover(loadedImages[idx], zoom, shakeX, shakeY);
       }
 
-      out.style.display = "block";
-      copyBtn.style.display = "block";
-    });
+      // Oscurecido suave inferior para legibilidad
+      const grad = ctx.createLinearGradient(0, ch * 0.65, 0, ch);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, "rgba(0,0,0,0.75)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, ch * 0.65, cw, ch * 0.35);
 
-    document.getElementById("copyBtn").addEventListener("click", () => {
-      navigator.clipboard.writeText(document.getElementById("promptOut").textContent);
-      const copyBtn = document.getElementById("copyBtn");
-      copyBtn.textContent = "¡Copiado!";
-      setTimeout(() => copyBtn.textContent = "Copiar Prompt", 1800);
+      // Flash blanco en el drop
+      if (t >= dropSec && t <= dropSec + 0.25) {
+        const alpha = 1 - (t - dropSec) / 0.25;
+        ctx.fillStyle = `rgba(255,255,255,${alpha.toFixed(2)})`;
+        ctx.fillRect(0, 0, cw, ch);
+      }
+
+      // Marca Danko arriba
+      ctx.fillStyle = "rgba(0,0,0,0.45)";
+      ctx.fillRect(24, 28, 220, 44);
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "bold 24px system-ui, sans-serif";
+      ctx.fillText("Danko Clip Music", 38, 58);
+
+      // Título / VS abajo
+      ctx.textAlign = "center";
+      if (currentMode === "battle") {
+        ctx.fillStyle = "#ff2e88";
+        ctx.font = "900 46px system-ui, sans-serif";
+        ctx.fillText(`${charA.toUpperCase()} VS ${charB.toUpperCase()}`, cw / 2, ch - 130);
+      }
+      if (title) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "700 32px system-ui, sans-serif";
+        ctx.fillText(title.slice(0, 34), cw / 2, ch - 78);
+      }
+      ctx.textAlign = "left";
+    }
+
+    // Dibujo inicial
+    drawFrame(0);
+
+    renderBtn.addEventListener("click", async () => {
+      if (isRecording) return;
+      if (!audioFile || loadedImages.length === 0) {
+        statusText.textContent = "Falta subir tu MP3 y al menos 1 foto.";
+        return;
+      }
+
+      isRecording = true;
+      renderBtn.disabled = true;
+      downloadLink.style.display = "none";
+
+      const duration = parseInt(document.getElementById("durationSec").value, 10) || 20;
+      const mimeType = MediaRecorder.isTypeSupported("video/mp4")
+        ? "video/mp4"
+        : (MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus") ? "video/webm;codecs=vp9,opus" : "video/webm");
+      const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+
+      const canvasStream = canvas.captureStream(30);
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const source = audioCtx.createMediaElementSource(audioPlayer);
+      const dest = audioCtx.createMediaStreamDestination();
+      source.connect(dest);
+      source.connect(audioCtx.destination);
+
+      const combinedStream = new MediaStream([
+        ...canvasStream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+
+      const chunks = [];
+      const recorder = new MediaRecorder(combinedStream, { mimeType });
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunks.push(e.data);
+      };
+
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        downloadLink.href = url;
+        downloadLink.download = `danko-clip-music.${ext}`;
+        downloadLink.style.display = "block";
+        downloadLink.click();
+        statusText.textContent = `✅ Video listo y descargado (.${ext}). Súbelo directo a YouTube.`;
+        renderBtn.disabled = false;
+        isRecording = false;
+      };
+
+      audioPlayer.currentTime = 0;
+      await audioPlayer.play();
+      recorder.start();
+      statusText.textContent = `Grabando video (${duration}s)... no cierres esta pantalla.`;
+
+      const startTime = performance.now();
+      function loop(now) {
+        const elapsed = (now - startTime) / 1000;
+        drawFrame(elapsed);
+        if (elapsed < duration) {
+          requestAnimationFrame(loop);
+        } else {
+          audioPlayer.pause();
+          recorder.stop();
+        }
+      }
+      requestAnimationFrame(loop);
     });
   </script>
 </body>
