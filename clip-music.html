@@ -235,6 +235,8 @@
     const downloadLink = document.getElementById("downloadLink");
     const canvas = document.getElementById("canvas");
     const ctx = canvas.getContext("2d");
+      const progressBox = document.getElementById("progressBox");
+const progressFill = document.getElementById("progressFill");
 
     modeSolo.addEventListener("click", () => {
       currentMode = "solo";
@@ -406,27 +408,38 @@
         downloadLink.click();
         statusText.textContent = `✅ Video listo y descargado (.${ext}). Súbelo directo a YouTube.`;
         renderBtn.disabled = false;
+                progressBox.style.display = "none";
+        isRecording = false;
         isRecording = false;
       };
 
       audioPlayer.currentTime = 0;
       await audioPlayer.play();
       recorder.start();
-      statusText.textContent = `Grabando video (${duration}s)... no cierres esta pantalla.`;
+      progressBox.style.display = "block";
+progressFill.style.width = "0%";
 
-      const startTime = performance.now();
-      function loop(now) {
-        const elapsed = (now - startTime) / 1000;
-        drawFrame(elapsed);
-        if (elapsed < duration) {
-          requestAnimationFrame(loop);
-        } else {
-          audioPlayer.pause();
-          recorder.stop();
-        }
-      }
-      requestAnimationFrame(loop);
-    });
+const startTime = performance.now();
+function loop(now) {
+  const elapsed = (now - startTime) / 1000;
+  const remaining = Math.max(0, Math.ceil(duration - elapsed));
+  const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+
+  drawFrame(elapsed);
+  progressFill.style.width = `${pct}%`;
+  statusText.textContent = `⏱️ Faltan ${remaining}s (${pct}%) — no cierres esta pantalla.`;
+
+  if (elapsed < duration) {
+    requestAnimationFrame(loop);
+  } else {
+    progressFill.style.width = "100%";
+    audioPlayer.pause();
+    recorder.stop();
+  }
+}
+        requestAnimationFrame(loop);
+    });    
+      
   </script>
 </body>
 </html>
