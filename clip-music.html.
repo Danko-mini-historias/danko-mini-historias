@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danko Clip Music</title>
+  <style>
+    :root {
+      --bg: #0b0d17;
+      --card: #15192b;
+      --accent: #00e5ff;
+      --accent2: #ff2e88;
+      --gold: #ffbe0b;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b2240 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .app { max-width: 480px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,46,136,0.12));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+    }
+    .logo-wings { font-size: 28px; letter-spacing: 2px; margin-bottom: 4px; }
+    h1 { font-size: 24px; font-weight: 800; }
+    header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .label { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: block; color: var(--accent); }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .mode-btn {
+      background: #0d101d;
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      color: #fff;
+      border-color: var(--accent2);
+      background: linear-gradient(135deg, rgba(255,46,136,0.28), rgba(0,229,255,0.16));
+      box-shadow: 0 0 12px rgba(255,46,136,0.3);
+    }
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      background: #0d101d;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    textarea { min-height: 75px; resize: vertical; }
+    input[type="file"] { width: 100%; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .style-btn {
+      background: #0d101d;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+    .style-btn.active {
+      border-color: var(--accent);
+      background: rgba(0,229,255,0.16);
+      box-shadow: 0 0 12px rgba(0,229,255,0.28);
+    }
+    .preview-box {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 360px;
+      background: #080a12;
+      border: 1px dashed rgba(255,255,255,0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+    .preview-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.42;
+    }
+    .preview-content { position: relative; z-index: 2; width: 100%; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,46,136,0.9);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .vs-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(255,190,11,0.55);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--gold);
+    }
+    .drop-tag {
+      display: block;
+      font-size: 11px;
+      color: #fff;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    audio { width: 100%; margin-top: 6px; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #071018;
+      background: linear-gradient(90deg, var(--accent), #4facfe);
+    }
+    .btn.battle {
+      color: #fff;
+      background: linear-gradient(90deg, var(--accent2), #ff6b00);
+    }
+    .btn-secondary {
+      background: #232a45;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .share-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .share-btn {
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+    }
+    .tk { background: #111; border: 1px solid #444; }
+    .yt { background: #dc2626; }
+    .fb { background: #1877f2; }
+    .prompt-out {
+      background: #080a12;
+      border: 1px solid rgba(0,229,255,0.35);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      display: none;
+    }
+    .battle-fields { display: none; }
+    .battle-fields.show { display: block; }
+    .helper { font-size: 12px; color: var(--muted); margin-top: -4px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo-wings">🪽</div>
+      <h1>Danko Clip Music</h1>
+      <p>Convierte tus canciones de Suno en videoclips IA (9:16)</p>
+    </header>
+
+    <div class="card">
+      <label class="label">Modo del videoclip</label>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" id="modeStory">🎬 Historia / Solista</button>
+        <button type="button" class="mode-btn" id="modeBattle">⚔️ Batalla (A vs. B)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <label class="label">1. Tu canción de Suno (MP3)</label>
+      <input type="file" id="audioInput" accept="audio/*" />
+      <audio id="audioPlayer" controls style="display:none;"></audio>
+
+      <label class="label" style="margin-top:10px;">Título del videoclip</label>
+      <input type="text" id="songTitle" placeholder="Ej: Himno de medianoche" />
+
+      <div class="battle-fields" id="battleFields">
+        <label class="label" style="color:var(--gold);">Luchadores (Personaje A vs. B)</label>
+        <div class="vs-grid">
+          <input type="text" id="charA" placeholder="Personaje A (ej: Guerrero)" />
+          <input type="text" id="charB" placeholder="Personaje B (ej: Sombra)" />
+        </div>
+        <label class="label" style="color:var(--gold);">Segundo del drop / golpe principal</label>
+        <input type="number" id="dropSec" min="1" max="180" value="12" placeholder="Ej: 12" />
+        <p class="helper">En ese segundo se sincroniza el impacto en cámara lenta.</p>
+
+        <label class="label" style="color:var(--gold);">Ritmo de cortes de cámara</label>
+        <select id="cutPace">
+          <option value="rapido">Rápido (cada 1.5–2 s · tipo TikTok épico)</option>
+          <option value="muyrapido">Muy rápido (cada 1 s · coro / cántico)</option>
+          <option value="cinematico">Cinematográfico (cada 3 s · planos amplios)</option>
+        </select>
+      </div>
+
+      <label class="label">Letra clave o idea de la escena</label>
+      <textarea id="songLyrics" placeholder="Pega una estrofa o describe el escenario (estadio nocturno, calle con lluvia, arena épica...)"></textarea>
+
+      <label class="label">Idioma del prompt</label>
+      <select id="langSelect">
+        <option value="es">Español</option>
+        <option value="en">Inglés (recomendado para generadores IA)</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <label class="label">2. Elige 1 de los 8 estilos de personaje</label>
+      <div class="styles-grid" id="stylesGrid"></div>
+    </div>
+
+    <div class="card">
+      <label class="label">3. Foto de referencia (opcional)</label>
+      <input type="file" id="photoInput" accept="image/*" />
+      <div class="preview-box" id="previewBox">
+        <img id="previewImg" style="display:none;" alt="Vista previa" />
+        <div class="preview-content">
+          <div class="badge" id="styleBadge">🎬 Cinematográfico</div>
+          <div id="previewTitle" style="font-size:18px;font-weight:800;">Tu Videoclip 9:16</div>
+          <div style="font-size:12px;color:#cbd5e1;margin-top:4px;" id="previewSub">Sube tu MP3 y genera tu guion visual</div>
+          <div class="vs-banner" id="vsBanner">
+            <span id="vsText">Personaje A ⚡ Personaje B</span>
+            <span class="drop-tag" id="dropTag">Drop en 0:12 · 6 cortes de cámara</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="genBtn">Generar Prompt de Videoclip IA</button>
+      <div class="prompt-out" id="promptOut"></div>
+      <button class="btn btn-secondary" id="copyBtn" style="display:none;">Copiar Prompt</button>
+    </div>
+
+    <div class="card">
+      <label class="label">4. Compartir en redes</label>
+      <div class="share-row">
+        <a class="share-btn tk" href="https://www.tiktok.com/upload" target="_blank">TikTok</a>
+        <a class="share-btn yt" href="https://studio.youtube.com/" target="_blank">YouTube</a>
+        <a class="share-btn fb" href="https://www.facebook.com/" target="_blank">Facebook</a>
+      </div>
+    </div>
+  </div>
+    <script>
+    const styles = [
+      { id: "cinematografico", label: "🎬 Cinematográfico", desc: "cinematic realistic lighting, dramatic camera angles, 4k film look" },
+      { id: "anime", label: "🌸 Anime", desc: "high-quality Japanese anime style, vibrant colors, dynamic action frames" },
+      { id: "pixar3d", label: "🧸 3D Animado", desc: "3D Pixar-style animated character, soft expressive lighting, detailed textures" },
+      { id: "comic", label: "💥 Cómic / Urbano", desc: "bold comic book illustration, halftone shading, high-contrast outlines" },
+      { id: "acuarela", label: "🎨 Acuarela", desc: "hand-painted watercolor animation, dreamy pastel brushstrokes, artistic flow" },
+      { id: "cyberpunk", label: "🤖 Cyberpunk Neón", desc: "futuristic cyberpunk neon city, glowing magenta and cyan lights, rain reflections" },
+      { id: "stopmotion", label: "🪵 Stop Motion", desc: "claymation stop-motion aesthetic, handcrafted textures, warm studio lighting" },
+      { id: "fantasia", label: "🐉 Fantasía Épica", desc: "epic dark fantasy world, magical glowing particles, dramatic atmosphere" }
+    ];
+
+    let selectedStyle = styles[0];
+    let currentMode = "story";
+
+    const grid = document.getElementById("stylesGrid");
+    const badge = document.getElementById("styleBadge");
+    const modeStory = document.getElementById("modeStory");
+    const modeBattle = document.getElementById("modeBattle");
+    const battleFields = document.getElementById("battleFields");
+    const vsBanner = document.getElementById("vsBanner");
+    const vsText = document.getElementById("vsText");
+    const dropTag = document.getElementById("dropTag");
+    const genBtn = document.getElementById("genBtn");
+    const previewSub = document.getElementById("previewSub");
+
+    styles.forEach((st, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "style-btn" + (idx === 0 ? " active" : "");
+      btn.textContent = st.label;
+      btn.onclick = () => {
+        document.querySelectorAll(".style-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedStyle = st;
+        badge.textContent = st.label;
+      };
+      grid.appendChild(btn);
+    });
+
+    function formatTime(sec) {
+      const s = Math.max(0, parseInt(sec || 0, 10));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function updateBattlePreview() {
+      const a = document.getElementById("charA").value.trim() || "Personaje A";
+      const b = document.getElementById("charB").value.trim() || "Personaje B";
+      const drop = document.getElementById("dropSec").value || 12;
+      vsText.textContent = `${a} ⚡ ${b}`;
+      dropTag.textContent = `Drop en ${formatTime(drop)} · 6 cortes de cámara`;
+    }
+
+    modeStory.addEventListener("click", () => {
+      currentMode = "story";
+      modeStory.classList.add("active");
+      modeBattle.classList.remove("active");
+      battleFields.classList.remove("show");
+      vsBanner.style.display = "none";
+      previewSub.textContent = "Sube tu MP3 y genera tu guion visual";
+      genBtn.textContent = "Generar Prompt de Videoclip IA";
+      genBtn.classList.remove("battle");
+    });
+
+    modeBattle.addEventListener("click", () => {
+      currentMode = "battle";
+      modeBattle.classList.add("active");
+      modeStory.classList.remove("active");
+      battleFields.classList.add("show");
+      vsBanner.style.display = "block";
+      previewSub.textContent = "Modo Batalla épica · tomas rápidas";
+      genBtn.textContent = "Generar 6 Tomas de Batalla IA";
+      genBtn.classList.add("battle");
+      updateBattlePreview();
+    });
+
+    ["charA", "charB", "dropSec"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updateBattlePreview);
+    });
+
+    document.getElementById("audioInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const player = document.getElementById("audioPlayer");
+      player.src = URL.createObjectURL(file);
+      player.style.display = "block";
+      if (!document.getElementById("songTitle").value) {
+        const clean = file.name.replace(/\.[^/.]+$/, "");
+        document.getElementById("songTitle").value = clean;
+        document.getElementById("previewTitle").textContent = clean;
+      }
+    });
+
+    document.getElementById("songTitle").addEventListener("input", (e) => {
+      document.getElementById("previewTitle").textContent = e.target.value || "Tu Videoclip 9:16";
+    });
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById("previewImg");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    });
+
+    document.getElementById("genBtn").addEventListener("click", () => {
+      const title = document.getElementById("songTitle").value.trim() || "Mi canción";
+      const lyrics = document.getElementById("songLyrics").value.trim() || "Escenario oscuro con luces dramáticas y ritmo intenso.";
+      const lang = document.getElementById("langSelect").value;
+      const out = document.getElementById("promptOut");
+      const copyBtn = document.getElementById("copyBtn");
+
+      if (currentMode === "battle") {
+        const a = document.getElementById("charA").value.trim() || "Personaje A";
+        const b = document.getElementById("charB").value.trim() || "Personaje B";
+        const drop = document.getElementById("dropSec").value || 12;
+        const pace = document.getElementById("cutPace").value;
+        const paceTextEs = pace === "muyrapido" ? "cortes ultra rápidos cada 1 s" : pace === "cinematico" ? "tomas amplias cada 3 s" : "cortes rápidos cada 1.5–2 s";
+        const paceTextEn = pace === "muyrapido" ? "ultra-fast 1s beat-synced cuts" : pace === "cinematico" ? "sweeping 3s cinematic cuts" : "fast 1.5-2s TikTok-style cuts";
+
+        if (lang === "en") {
+          out.textContent =
+`Epic vertical battle music video (9:16) for "${title}" (Suno AI track).
+Fighters: ${a} vs ${b}.
+Style: ${selectedStyle.label} (${selectedStyle.desc}).
+Setting / Vibe: "${lyrics}".
+Editing pace: ${paceTextEn}. Main beat drop impact at ${formatTime(drop)}.
+Keep character faces, outfits, and colors strictly consistent across all shots.
+
+6 Rapid Camera Cuts:
+1. Establishing Wide Shot: ${a} and ${b} face off across the arena, wind blowing, tense silence before the beat.
+2. Fast Whip Pan + Dash: ${a} charges forward at explosive speed with motion blur and glowing energy trail.
+3. Extreme Close-Up: ${b} reacts in slow motion, eyes glowing, blocking the first strike with sparks flying.
+4. Low-Angle Tracking Shot: High-speed exchange of blows, handheld shaky camera circling both fighters.
+5. DROP IMPACT (${formatTime(drop)}) - Slow-Mo Freeze: Massive clash mid-air with shockwave, bright flash, flying debris.
+6. Final Hero Shot: Quick zoom out as both land in dramatic stances, ready for the next verse.
+
+No watermarks, crisp 4K motion, dynamic lighting synced to bass hits.`;
+        } else {
+          out.textContent =
+`Videoclip épico de batalla vertical (9:16) para "${title}" (canción de Suno).
+Luchadores: ${a} vs ${b}.
+Estilo de personaje: ${selectedStyle.label} (${selectedStyle.desc}).
+Escenario / Idea: "${lyrics}".
+Ritmo de edición: ${paceTextEs}. Impacto principal (drop) en el segundo ${formatTime(drop)}.
+Mantener exactamente la misma ropa, cara y colores de ambos personajes en todas las tomas.
+
+6 Cortes Rápidos de Cámara:
+1. Plano General Tenso: ${a} y ${b} frente a frente en el escenario, viento fuerte y tensión antes del primer golpe.
+2. Whip Pan + Arremetida Rápida: ${a} sale disparado con desenfoque de movimiento y rastro de energía.
+3. Primer Plano Extremo: ${b} reacciona con mirada intensa y bloquea el golpe soltando chispas.
+4. Contrapicado en Movimiento: Intercambio veloz de golpes con cámara en mano girando alrededor de ambos.
+5. IMPACTO DEL DROP (${formatTime(drop)}) - Cámara Lenta: Choque brutal en el aire con onda expansiva, destello de luz y partículas.
+6. Toma Final Épica: Alejamiento rápido (zoom out) mientras ambos caen en postura de pelea listos para el coro.
+
+Sin marcas de agua, iluminación intensa y cortes sincronizados al golpe del bajo.`;
+        }
+      } else {
+        if (lang === "en") {
+          out.textContent =
+`Vertical music video (9:16) for "${title}" (Suno AI track).
+Character & Visual Style: ${selectedStyle.label} (${selectedStyle.desc}).
+Use the uploaded protagonist reference photo for consistent character identity across all scenes.
+Scenes synced to the beat:
+1. Intro: Atmospheric establishing shot setting the mood of "${title}".
+2. Verse: Expressive close-ups matching the story: "${lyrics}".
+3. Chorus: High-energy dynamic camera movement, dramatic lighting, emotional peak.
+4. Outro: Memorable final frame with slow zoom out.
+No watermarks, crisp subtitles synced to vocals.`;
+        } else {
+          out.textContent =
+`Videoclip musical vertical (9:16) para "${title}" (canción creada en Suno).
+Estilo de personaje: ${selectedStyle.label} (${selectedStyle.desc}).
+Mantener el rostro/identidad de la foto del protagonista en todas las escenas.
+Escenas sincronizadas con el ritmo:
+1. Intro: Plano general atmosférico que presente la vibra de "${title}".
+2. Estrofa: Primeros planos expresivos basados en la letra: "${lyrics}".
+3. Coro: Movimiento de cámara dinámico, luces intensas y clímax emocional.
+4. Cierre: Toma final memorable con alejamiento lento.
+Sin marcas de agua, subtítulos claros al ritmo de la voz.`;
+        }
+      }
+
+      out.style.display = "block";
+      copyBtn.style.display = "block";
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("promptOut").textContent);
+      const copyBtn = document.getElementById("copyBtn");
+      copyBtn.textContent = "¡Copiado!";
+      setTimeout(() => copyBtn.textContent = "Copiar Prompt", 1800);
+    });
+  </script>
+</body>
+</html>
