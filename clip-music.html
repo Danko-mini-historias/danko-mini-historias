@@ -114,6 +114,21 @@
       text-align: center;
       min-height: 20px;
     }
+    .progress-box {
+  width: 100%;
+  height: 10px;
+  background: #0d1020;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  display: none;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.15s linear;
+}
     .thumbs { display: flex; gap: 6px; flex-wrap: wrap; }
     .thumbs img {
       width: 48px; height: 64px; object-fit: cover;
@@ -202,6 +217,9 @@
         <canvas id="canvas" width="720" height="1280"></canvas>
       </div>
       <div class="status" id="statusText">Sube tu MP3 y al menos 1 foto para crear el video.</div>
+            <div class="progress-box" id="progressBox">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
       <button class="btn btn-primary" id="renderBtn" type="button">🎬 Crear y Descargar Video Real (9:16)</button>
       <a class="btn btn-ghost" id="downloadLink" style="display:none; text-align:center; text-decoration:none;" download="danko-clip-music.mp4">⬇️ Volver a descargar video</a>
     </div>
@@ -409,7 +427,6 @@ const progressFill = document.getElementById("progressFill");
         statusText.textContent = `✅ Video listo y descargado (.${ext}). Súbelo directo a YouTube.`;
         renderBtn.disabled = false;
                 progressBox.style.display = "none";
-        isRecording = false;
         isRecording = false;
       };
 
