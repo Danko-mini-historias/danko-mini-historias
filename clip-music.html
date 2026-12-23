@@ -207,6 +207,8 @@
         <option value="2.5">Medio (cada 2.5 s)</option>
         <option value="4">Lento (cada 4 s)</option>
       </select>
+      <label for="sceneDesc">Descripción del escenario / subtítulo</label>
+      <input type="text" id="sceneDesc" placeholder="Ej: Costa de noche, luces neón y flash en el drop" />
     </div>
 
     <div class="card">
@@ -331,6 +333,7 @@ const progressFill = document.getElementById("progressFill");
       const title = document.getElementById("titleInput").value.trim();
       const charA = document.getElementById("charA").value.trim() || "A";
       const charB = document.getElementById("charB").value.trim() || "B";
+      const sceneDesc = document.getElementById("sceneDesc").value.trim();
 
       if (loadedImages.length > 0) {
         const idx = Math.floor(t / cutEvery) % loadedImages.length;
@@ -376,6 +379,13 @@ const progressFill = document.getElementById("progressFill");
         ctx.fillText(title.slice(0, 34), cw / 2, ch - 78);
       }
       ctx.textAlign = "left";
+          if (sceneDesc) {
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#00e5ff";
+      ctx.font = "600 24px system-ui, sans-serif";
+      ctx.fillText(sceneDesc.slice(0, 46), cw / 2, ch - 38);
+      ctx.textAlign = "left";
+    }
     }
 
     // Dibujo inicial
